@@ -206,3 +206,14 @@ body.night nav.main a{background:#1a1a20;border-color:#2a2a33;color:#e6e6ee}
 body.night footer.site{color:#9a9aa8}
 .mark{width:40px;height:40px;border-radius:0;border:0;display:grid;place-items:center;color:#e11d48;background:none}
 .mark svg{display:block}
+/* workshop books */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin:14px 0 26px}
+.wcard{background:#fff;border:1px solid #ececf1;border-radius:12px;padding:12px;display:flex;flex-direction:column}
+.wcover{aspect-ratio:3/4;border:2px solid #e11d48;border-radius:6px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.06)}
+.wcover .wt{font-family:'Amiri',serif;font-weight:700;color:#e11d48;font-size:22px;line-height:1.35}
+.wcover .wf{font-family:'Amiri',serif;color:#8a8a94;font-size:13px;border-top:1px solid #f0c6cf;padding-top:8px;width:70%}
+.wcard h3{font-size:16px;margin:10px 0 4px}
+.wcard p{font-size:13px;color:#5c5c66;margin:0 0 8px;line-height:1.6}
+.wmeta{font-size:12px;color:#8a8a94;margin-bottom:10px}
+.wcard .wdl{margin-top:auto;text-align:center}
+.wsoon{margin-top:auto;text-align:center;background:#f4f4f7;color:#8a8a94;border:1px dashed #d6d6de;cursor:default}
