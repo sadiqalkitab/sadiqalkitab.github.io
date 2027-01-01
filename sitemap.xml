@@ -2,12 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sadiqalkitab.github.io/index.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/library.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/authors.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/articles.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/workshop.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/services.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/publish.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/about.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/contact.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/privacy.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/terms.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/copyright.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/articles/editor-before-publisher.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/articles/proofread-vs-edit.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/articles/cover-rules.html</loc></url>
@@ -16,6 +20,10 @@
   <url><loc>https://sadiqalkitab.github.io/articles/interior-format.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/articles/translation-rewriting.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/articles/common-arabic-errors.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/articles/learn-short-story.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/articles/learn-khawater.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/articles/learn-novel.html</loc></url>
+  <url><loc>https://sadiqalkitab.github.io/articles/learn-letters.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/book/كبرياء-وهوى.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/book/جين-إير.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/book/آمال-عظيمة.html</loc></url>

@@ -17,11 +17,32 @@
 <body>
 <header class="site">
   <div class="bar">
+    <button class="burger" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
     <div class="mark">ع</div>
     <div class="brand">عبقرينو<small>مكتبة وخدمات الكاتب العربي</small></div>
+    <button class="loginbtn" id="loginBtn">تسجيل الدخول</button>
   </div>
-  <nav class="main"><a href="index.html">الرئيسية</a><a href="library.html" class="on">المكتبة</a><a href="articles.html">مقالات</a><a href="services.html">الخدمات</a><a href="publish.html">انشر عملك</a><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></nav>
+  <nav class="main"><a href="index.html">الرئيسية</a><a href="library.html" class="on">المكتبة</a><a href="authors.html">المؤلفون</a><a href="publish.html">نشر الأعمال</a><a href="workshop.html">الورشة</a><a href="articles.html">مقالات</a><a href="services.html">الخدمات</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a></nav>
 </header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="قائمة الموقع">
+  <div class="dr-h"><b>القائمة</b><button class="dr-x" id="drawerClose" aria-label="إغلاق">&#10005;</button></div>
+  <a href="index.html">الرئيسية</a>
+  <a href="library.html">المكتبة</a>
+  <a class="dr-sub" href="library.html?cat=روايات عالمية">روايات عالمية</a>
+  <a class="dr-sub" href="library.html?cat=كتب أطفال">كتب أطفال</a>
+  <a href="authors.html">المؤلفون</a>
+  <a href="publish.html">نشر الأعمال</a>
+  <a href="workshop.html">الورشة</a>
+  <a href="articles.html">المقالات</a>
+  <a href="services.html">الخدمات</a>
+  <a href="about.html">من نحن</a>
+  <a href="contact.html">تواصل معنا</a>
+  <div class="dr-sep"></div>
+  <a class="dr-sub" href="privacy.html">الخصوصية</a>
+  <a class="dr-sub" href="terms.html">الشروط</a>
+  <a class="dr-sub" href="copyright.html">حقوق الملكية</a>
+</aside>
 <main><div class="wrap">
 <h1>المكتبة</h1>
 <p class="lead">كتب ملكية عامة، متاحة للقراءة والتحميل. التصنيفات ظاهرة بعدد كتبها.</p>
@@ -34,8 +55,9 @@
   <div class="fnav">
     <a href="library.html">المكتبة</a><a href="articles.html">مقالات</a>
     <a href="services.html">الخدمات</a><a href="publish.html">انشر عملك</a>
-    <a href="about.html">من نحن</a><a href="contact.html">تواصل</a>
-    <a href="privacy.html">الخصوصية والشروط</a>
+    <a href="authors.html">المؤلفون</a><a href="workshop.html">الورشة</a>
+    <a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a>
+    <a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="copyright.html">حقوق الملكية</a>
   </div>
   <div>عبقرينو — مكتبة كتب ملكية عامة وخدمات تحرير وتدقيق وتنسيق وأغلفة. كل الكتب المعروضة نسخ ملكية عامة، وكل المقالات مكتوبة لنا.</div>
 </div></footer>
@@ -48,6 +70,19 @@ function pal(id){var p=[["#5b1020","#f6e7c8"],["#20303f","#f4e7c9"],["#3d2b16","
 function card(b){var c=pal(b.id);return '<div><a class="cv" href="book/'+b.id+'.html" style="background:'+c[0]+';color:'+c[1]+'"><span class="band"></span><span class="cv-in"><span class="cv-mark">عبقرينو</span><span class="cv-t">'+esc(b.t)+'</span><span class="cv-a">'+esc(b.a)+'</span></span></a><div class="bmeta"><b>'+esc(b.t)+'</b>'+esc(b.a)+'</div></div>'}
 function draw(){var s=(q.value||'').trim();var list=BOOKS.filter(function(b){if(cat&&b.cat!==cat)return false;if(!s)return true;return b.t.indexOf(s)>=0||b.a.indexOf(s)>=0||(b.ot||'').toLowerCase().indexOf(s.toLowerCase())>=0});grid.innerHTML=list.map(card).join('');cnt.textContent=list.length+' كتاب'+(cat?' في '+cat:'')}
 q.addEventListener('input',draw);draw();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('menuBtn'),d=document.getElementById('drawer'),s=document.getElementById('scrim'),x=document.getElementById('drawerClose');
+  function open(){d.hidden=false;s.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('dr-open')}
+  function close(){d.hidden=true;s.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('dr-open')}
+  if(b)b.addEventListener('click',open);
+  if(x)x.addEventListener('click',close);
+  if(s)s.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var lb=document.getElementById('loginBtn');
+  if(lb)lb.addEventListener('click',function(){ if(window.MoroAccount){MoroAccount.open();} else {location.href='services.html#account';} });
+})();
 </script>
 </body>
 </html>
