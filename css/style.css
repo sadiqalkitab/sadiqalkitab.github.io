@@ -187,3 +187,22 @@ body.dr-open{overflow:hidden}
 .lgbox{border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:center;margin-top:10px}
 .lock{display:flex;align-items:center;gap:12px}
 .lock .wm{font-family:'Amiri',serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:.5px}
+/* ===== reader ===== */
+.rdr{max-width:720px;margin:0 auto}
+.rdbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);padding:10px 0;z-index:20;border-bottom:1px solid #ececf0}
+.rdt{flex:1;font-family:var(--display);font-weight:700;font-size:18px;color:#16161a}
+.rdbody{font-size:19px;line-height:2.05;color:#1b1b20;padding:14px 0 30px}
+.rdbody p{margin:0 0 1.1em;font-size:inherit;color:inherit}
+.rdmore{display:block;width:100%;margin:10px 0 40px;padding:14px;border-radius:14px;border:1px dashed #e11d48;background:#fff;color:#e11d48;font-family:inherit;font-size:16px;cursor:pointer;text-align:center}
+body.night{background:#121216;color:#dcdce4}
+body.night .rdbar{background:rgba(18,18,22,.96);border-bottom-color:#2a2a33}
+body.night .rdt{color:#f2f2f5}
+body.night .rdbody{color:#d6d6de}
+body.night .rdmore{background:#1a1a20;color:#ff8aa2;border-color:#5c1b2b}
+body.night header.site{background:rgba(18,18,22,.96);border-bottom-color:#2a2a33}
+body.night .btn{background:#1a1a20;border-color:#2a2a33;color:#e6e6ee}
+body.night .brand,body.night .brand small{color:#f2f2f5}
+body.night nav.main a{background:#1a1a20;border-color:#2a2a33;color:#e6e6ee}
+body.night footer.site{color:#9a9aa8}
+.mark{width:40px;height:40px;border-radius:0;border:0;display:grid;place-items:center;color:#e11d48;background:none}
+.mark svg{display:block}
