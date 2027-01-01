@@ -48,7 +48,7 @@
   <a class="dr-sub" href="copyright.html">حقوق الملكية</a>
 </aside>
 <main><div class="wrap">
-<h1>المكتبة</h1>
+<h1>المكتبة</h1><div class="sharebar"><button type="button" class="btn sharebtn" id="shareBtn">مشاركة الصفحة</button></div><div class="shmodal" id="shModal" hidden><div class="shbox" role="dialog" aria-label="مشاركة"><div class="shh"><b>مشاركة الصفحة</b><button type="button" class="shx" id="shClose" aria-label="إغلاق">&#10005;</button></div><a class="shl" data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a><a class="shl" data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="shl" data-net="telegram" href="#" target="_blank" rel="noopener">تيليجرام</a><a class="shl" data-net="x" href="#" target="_blank" rel="noopener">X</a><button type="button" class="shl" id="shCopy">انسخ اللينك</button><div class="shnote" id="shNote" hidden>اتنسخ اللينك</div></div></div>
 <p class="lead">كتب ملكية عامة، متاحة للقراءة والتحميل. التصنيفات ظاهرة بعدد كتبها.</p>
 <div class="cats"><a class="cat" href="library.html?cat=روايات عالمية"><b>روايات عالمية</b><span>10 كتاب</span></a><a class="cat" href="library.html?cat=كتب أطفال"><b>كتب أطفال</b><span>31 كتاب</span></a></div>
 <div class="toolbar"><input id="q" type="search" placeholder="ابحث باسم كتاب أو مؤلف…" aria-label="بحث"></div>
@@ -74,6 +74,34 @@ function pal(id){var p=[["#5b1020","#f6e7c8"],["#20303f","#f4e7c9"],["#3d2b16","
 function card(b){var c=pal(b.id);return '<div><a class="cv" href="book/'+b.id+'.html" style="background:'+c[0]+';color:'+c[1]+'"><span class="band"></span><span class="cv-in"><span class="cv-mark">عبقرينو</span><span class="cv-t">'+esc(b.t)+'</span><span class="cv-a">'+esc(b.a)+'</span></span></a><div class="bmeta"><b>'+esc(b.t)+'</b>'+esc(b.a)+'</div></div>'}
 function draw(){var s=(q.value||'').trim();var list=BOOKS.filter(function(b){if(cat&&b.cat!==cat)return false;if(!s)return true;return b.t.indexOf(s)>=0||b.a.indexOf(s)>=0||(b.ot||'').toLowerCase().indexOf(s.toLowerCase())>=0});grid.innerHTML=list.map(card).join('');cnt.textContent=list.length+' كتاب'+(cat?' في '+cat:'')}
 q.addEventListener('input',draw);draw();
+</script><script>
+(function(){
+  var btn=document.getElementById('shareBtn'); if(!btn) return;
+  var m=document.getElementById('shModal'), note=document.getElementById('shNote');
+  function url(){return location.href}
+  function title(){return document.title}
+  function fill(){
+    var u=encodeURIComponent(url()), t=encodeURIComponent(title());
+    var map={whatsapp:'https://wa.me/?text='+t+'%20'+u,
+             facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+             telegram:'https://t.me/share/url?url='+u+'&text='+t,
+             x:'https://twitter.com/intent/tweet?url='+u+'&text='+t};
+    m.querySelectorAll('[data-net]').forEach(function(a){a.href=map[a.getAttribute('data-net')]});
+  }
+  function open(){ fill(); m.hidden=false; }
+  function close(){ m.hidden=true; note.hidden=true; }
+  btn.addEventListener('click',function(){
+    if(navigator.share){ navigator.share({title:title(),url:url()}).catch(function(){open()}); }
+    else { open(); }
+  });
+  document.getElementById('shClose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.getElementById('shCopy').addEventListener('click',function(){
+    var u=url();
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){note.hidden=false}); }
+    else { var i=document.createElement('input'); i.value=u; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); note.hidden=false; }
+  });
+})();
 </script>
 <script>
 (function(){

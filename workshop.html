@@ -49,7 +49,7 @@
 </aside>
 <main><div class="wrap">
 <div class="row" style="margin:0 0 18px"><button class="btn" id="proofBtn">تدقيق</button><button class="btn" id="coverBtn">غلاف</button><button class="btn" id="reqBtn">طلباتي</button><button class="btn" id="accBtn">حسابي</button></div>
-<h1>ورشة ومضة</h1>
+<h1>ورشة ومضة</h1><div class="sharebar"><button type="button" class="btn sharebtn" id="shareBtn">مشاركة الصفحة</button></div><div class="shmodal" id="shModal" hidden><div class="shbox" role="dialog" aria-label="مشاركة"><div class="shh"><b>مشاركة الصفحة</b><button type="button" class="shx" id="shClose" aria-label="إغلاق">&#10005;</button></div><a class="shl" data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a><a class="shl" data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="shl" data-net="telegram" href="#" target="_blank" rel="noopener">تيليجرام</a><a class="shl" data-net="x" href="#" target="_blank" rel="noopener">X</a><button type="button" class="shl" id="shCopy">انسخ اللينك</button><div class="shnote" id="shNote" hidden>اتنسخ اللينك</div></div></div>
 <p class="lead">ورشة لتعليم أساسيات الكتابة الإبداعية، بتخدم الكتّاب المبتدئين والمتوسطين اللي عندهم رغبة في الكتابة ومحتاجين طريقة.</p>
 <h2>إيه اللي بيتعلم فيها</h2>
 <ul class="plain">
@@ -232,7 +232,35 @@ w('[data-svc="exams"]',function(){window.MoroMaterial&&MoroMaterial.open("exams"
 w('[data-svc="edit"]',function(){window.MoroRequests&&MoroRequests.open("edit")});
 w('[data-svc="format"]',function(){window.MoroRequests&&MoroRequests.open("format")});
 w('[data-svc="translate"]',function(){window.MoroRequests&&MoroRequests.open("translate")})}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready);else ready()})();</script><script>document.getElementById("wsBtn").addEventListener("click",function(){window.MoroRequests&&MoroRequests.open("edit");setTimeout(function(){var t=document.getElementById("rqTitle");if(t)t.value="سؤال عن ورشة ومضة";var x=document.getElementById("rqText");if(x)x.value="عايز أعرف مواعيد وأسعار الدفعة الجديدة من ورشة ومضة.";},250)});</script>
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready);else ready()})();</script><script>document.getElementById("wsBtn").addEventListener("click",function(){window.MoroRequests&&MoroRequests.open("edit");setTimeout(function(){var t=document.getElementById("rqTitle");if(t)t.value="سؤال عن ورشة ومضة";var x=document.getElementById("rqText");if(x)x.value="عايز أعرف مواعيد وأسعار الدفعة الجديدة من ورشة ومضة.";},250)});</script><script>
+(function(){
+  var btn=document.getElementById('shareBtn'); if(!btn) return;
+  var m=document.getElementById('shModal'), note=document.getElementById('shNote');
+  function url(){return location.href}
+  function title(){return document.title}
+  function fill(){
+    var u=encodeURIComponent(url()), t=encodeURIComponent(title());
+    var map={whatsapp:'https://wa.me/?text='+t+'%20'+u,
+             facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+             telegram:'https://t.me/share/url?url='+u+'&text='+t,
+             x:'https://twitter.com/intent/tweet?url='+u+'&text='+t};
+    m.querySelectorAll('[data-net]').forEach(function(a){a.href=map[a.getAttribute('data-net')]});
+  }
+  function open(){ fill(); m.hidden=false; }
+  function close(){ m.hidden=true; note.hidden=true; }
+  btn.addEventListener('click',function(){
+    if(navigator.share){ navigator.share({title:title(),url:url()}).catch(function(){open()}); }
+    else { open(); }
+  });
+  document.getElementById('shClose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.getElementById('shCopy').addEventListener('click',function(){
+    var u=url();
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){note.hidden=false}); }
+    else { var i=document.createElement('input'); i.value=u; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); note.hidden=false; }
+  });
+})();
+</script>
 <script>
 (function(){
   var b=document.getElementById('menuBtn'),d=document.getElementById('drawer'),s=document.getElementById('scrim'),x=document.getElementById('drawerClose');
