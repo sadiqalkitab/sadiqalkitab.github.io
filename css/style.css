@@ -179,3 +179,11 @@ body.dr-open{overflow:hidden}
 /* book page two columns */
 .booktop{display:grid;gap:18px;grid-template-columns:1fr;align-items:start;margin-top:8px}
 @media(min-width:700px){.booktop{grid-template-columns:300px 1fr}.booktop .cv-lg{margin:0}}
+/* ===== book tabs ===== */
+.tabs{display:flex;gap:8px;margin:14px 0 6px;border-bottom:1px solid #ececf0;padding-bottom:0}
+.tab{border:0;background:none;padding:10px 14px;font-family:inherit;font-size:16px;color:#5c5c66;cursor:pointer;border-bottom:2px solid transparent;border-radius:8px 8px 0 0}
+.tab.on{color:#e11d48;border-bottom-color:#e11d48;font-weight:700}
+.tabpane{padding-top:12px}
+.lgbox{border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.lock{display:flex;align-items:center;gap:12px}
+.lock .wm{font-family:'Amiri',serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:.5px}
