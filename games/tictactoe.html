@@ -74,7 +74,7 @@
 (function(){
 var B=document.getElementById('board'),msg=document.getElementById('msg');
 var LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-var s,over,busy,level,winLine,gen=0;
+var s,over,busy,level,winLine;
 var K={w:'abq_ttt_w',l:'abq_ttt_l',d:'abq_ttt_d'};
 var el={w:document.getElementById('w'),l:document.getElementById('l'),d:document.getElementById('d')};
 
@@ -162,9 +162,7 @@ function play(i){
   var r=result(s);
   if(r)return done(r);
   busy=true;msg.textContent='الكمبيوتر بيفكر…';render();
-  var myGen=gen;
   setTimeout(function(){
-    if(myGen!==gen){return;}
     if(over){busy=false;return;}
     var m=chooseMove(s,level);
     if(m>-1&&!s[m])s[m]='O';
@@ -176,7 +174,6 @@ function play(i){
   },280);
 }
 function newGame(){
-  gen++;
   s=['','','','','','','','',''];
   over=false;busy=false;winLine=null;
   msg.textContent='دورك — إنت ✕ والكمبيوتر ◯';
