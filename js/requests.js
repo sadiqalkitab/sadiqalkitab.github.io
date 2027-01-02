@@ -270,7 +270,7 @@
         progress(true, 100, "بيحفظ الطلب…");
         return fetch(cfg.url + "/rest/v1/moro_requests", {
           method: "POST",
-          headers: Object.assign({ "Prefer": "return=representation" }, hdr()),
+          headers: Object.assign({ "Prefer": "return=minimal" }, hdr()),
           body: JSON.stringify({
             client_token: token(),
             type: type,
