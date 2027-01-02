@@ -207,6 +207,11 @@
     if (ON && ses()) {
       ensure().then(function (row) { buildPanel(); fillPanel(row); });
     }
+    if (ON && window.MoroAuth && window.MoroAuth.onChange) {
+      window.MoroAuth.onChange(function (s) {
+        if (s && s.user) ensure(s).then(function (row) { buildPanel(); fillPanel(row); });
+      });
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
