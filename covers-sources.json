@@ -1,0 +1,102 @@
+{
+ "note": "مصادر الصور والأغلفة. كل صورة مسجّلة بمصدرها.",
+ "author_portraits": {},
+ "book_covers": {
+  "دراكولا": {
+   "file": "img/covers/دراكولا.jpg",
+   "art": "Dracula, by Bram Stoker - First Edition cloth cover, 1897",
+   "artist": "British Library Board",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADracula-First-Edition-1897.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "موبي-ديك": {
+   "file": "img/covers/موبي-ديك.jpg",
+   "art": "Title page of the first edition of en:Moby-Dick, 1851.\n\nSource: Beinecke Library, en:Yale University\nURL: http://beinecke.library.yale.edu/dl_crosscollex/photon",
+   "artist": "The original uploader was Chick Bowen at English Wikipedia.",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMoby-Dick_FE_title_page.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "جاتسبي-العظيم": {
+   "file": "img/covers/جاتسبي-العظيم.jpg",
+   "art": "Moonlight and You, print from painting by Edward Mason Eggleston, 1928. Print by Knapp Company, New York.",
+   "artist": "Edward Mason Eggleston (1882-1941)",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMoonlight_and_You%2C_print_from_painting_by_Edward_Mason_Eggleston%2C_1928.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "حكايات-أندرسن": {
+   "file": "img/covers/حكايات-أندرسن.jpg",
+   "art": "Hans Andersen's Fairy Tales - Pictured by W. Heath Robinson",
+   "artist": "Hans Christian Andersen",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMU_KPB_029_Hans_Andersen%27s_Fairy_Tales_-_Pictured_by_W._Heath_Robinson.pdf",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "حكايات-إيسوب": {
+   "file": "img/covers/حكايات-إيسوب.jpg",
+   "art": "\nImage or page from Æsop's Fables:A New Translation",
+   "artist": "Aesop",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAesops_Fables-Rackham-266.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "مغامرات-توم-سوير": {
+   "file": "img/covers/مغامرات-توم-سوير.jpg",
+   "art": "Scan of illustration from the book Adventures of Tom Sawyer, written by Mark Twain &amp; illustrated by True Williams (Trueman W. Williams).",
+   "artist": "True Williams, Mark Twain",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAdventures_of_Tom_Sawyer-pg040.png",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "حكاية-الدكتور-دوليتل": {
+   "file": "img/covers/حكاية-الدكتور-دوليتل.jpg",
+   "art": "The story of Doctor Dolittle, being the history of his peculiar life at home and astonishing adventures in foreign parts, by Hugh Lofting, 1920, from the Intern",
+   "artist": "Hugh Lofting",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AThe_story_of_Doctor_Dolittle%2C_being_the_history_of_his_peculiar_life_at_home_and_astonishing_adventures_in_foreign_parts%2C_by_Hugh_Lofting%2C_1920%2C_from_the_Internet_Archive_-_storyofdoctordol00loft.pdf",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "مغامرات-بينوكيو": {
+   "file": "img/covers/مغامرات-بينوكيو.jpg",
+   "art": "Pinocchio by Enrico Mazzanti (1852-1910) - the first illustrator (1883) of Le avventure di Pinocchio. Storia di un burattino - colored by Daniel DONNA",
+   "artist": "Enrico Mazzanti (1852-1910)",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APinocchio.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "مغامرات-هاكلبيري-فِن": {
+   "file": "img/covers/مغامرات-هاكلبيري-فِن.jpg",
+   "art": "Cover of the book Adventures of Huckleberry Finn by Mark Twain, 1884",
+   "artist": "E. W. Kemble",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHuckleberry_Finn_book.JPG",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "حكايات-كانت-كذا-فقط": {
+   "file": "img/covers/حكايات-كانت-كذا-فقط.jpg",
+   "art": "Scan of illustrated short stories Just so stories (c1912) Garden City, NY : Garden City Pub. Co.",
+   "artist": "Kipling, Rudyard, 1865-1936; Gleeson, Joseph M. (Joseph Michael), 1861- (ill); B",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AJust_so_stories_%28c1912%29.djvu",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "ألف-ليلة-وليلة": {
+   "file": "img/covers/ألف-ليلة-وليلة.jpg",
+   "art": "Illustration by Edmund Dulac. from \"Stories from the Arabian nights\" (Hodder and Stoughton, 1907).",
+   "artist": "Edmund Dulac",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AIllustration_by_Edmund_Dulac_from_One_Thousand_and_One_Nights_01.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "أمير-المريخ": {
+   "file": "img/covers/أمير-المريخ.jpg",
+   "art": "Cover of A Princess of Mars by Edgar Rice Burroughs, published by McClurg.",
+   "artist": "Frank E. Schoonover (illustration)",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APrincess_of_Mars_large.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  }
+ }
+}

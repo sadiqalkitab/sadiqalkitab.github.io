@@ -2,7 +2,7 @@
   "use strict";
   var cfg = window.MORO_SB;
   var panel = document.getElementById("material");
-  if (!cfg || !panel) return;
+  if (!cfg || !cfg.url || !cfg.key || !panel) return;
 
   var KIND = {
     material: { label: "مذكرة", db: "material" },

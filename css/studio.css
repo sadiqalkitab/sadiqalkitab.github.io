@@ -1,0 +1,29 @@
+/* استوديو المسلسل القصير */
+.sttabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.sttab{background:#fff;border:1px solid #d9cfb4;color:#12283F;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.sttab.on{background:#12283F;color:#F3E8D2;border-color:#12283F}
+.stl{display:block;font-weight:700;color:#12283F;margin:10px 0 6px;font-size:15px}
+#stForm textarea,#stForm input[type=text],#stForm input[type=file],#stForm select{
+  width:100%;box-sizing:border-box;border:1px solid #d9cfb4;border-radius:12px;padding:11px 13px;font:inherit;
+  background:#fff;color:#222;line-height:1.9}
+#stForm textarea{resize:vertical}
+.strow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.strow .stl{margin:0}
+.strow select{width:auto;min-width:90px}
+.strow input[type=text]{flex:1 1 220px;width:auto}
+.stbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+.stacts{display:flex;gap:8px;flex-wrap:wrap}
+.stchars{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.stchip{background:#12283F;color:#F3E8D2;border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.stmini{background:#C9A227;color:#12283F;border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.stmini.play{background:#C9A227;font-size:13px;padding:7px 14px}
+.step{background:#FBF7EC;border:1px solid #e6dfcd;border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.steph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed #d9cfb4;padding-bottom:10px;margin-bottom:10px}
+.steph b{color:#12283F;font-size:17px}
+.stsub{color:#8a6a2f;font-size:13px;flex:1 1 120px}
+.stscene{background:#fff;border:1px solid #eee6d2;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.stscn{color:#8a6a2f;font-weight:800;font-size:13px;margin-bottom:6px}
+.stline{margin:0 0 6px;line-height:1.95;color:#333}
+.stline.d{color:#12283F}
+.stwho{font-weight:800;color:#8a6a2f}
+@media (max-width:520px){.stbar{flex-direction:column;align-items:stretch}.stacts .btn{flex:1}}

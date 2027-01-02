@@ -2,7 +2,7 @@
   "use strict";
   var cfg = window.MORO_SB;
   var panel = document.getElementById("requests");
-  if (!cfg || !panel) return;
+  if (!cfg || !cfg.url || !cfg.key || !panel) return;
 
   var MAX = 20 * 1024 * 1024; // 20 MB
   var STATUS = { "new": "وصل — مستني", "working": "بيتنفذ", "done": "جاهز", "rejected": "مرفوض" };

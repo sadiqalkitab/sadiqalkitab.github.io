@@ -2,7 +2,7 @@
   "use strict";
   var cfg = window.MORO_SB;
   var view = document.getElementById("view-books");
-  if (!cfg || !view) return;
+  if (!cfg || !cfg.url || !cfg.key || !view) return;
 
   var MAX = 25 * 1024 * 1024;
   var books = [];

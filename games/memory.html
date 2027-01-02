@@ -80,7 +80,7 @@ function build(){
   grid.innerHTML='';first=null;lock=false;moves=0;matched=0;mvEl.textContent='0';
   deck.forEach(function(c){
     var d=document.createElement('div');d.className='gcard';
-    d.innerHTML='<div class="in"><div class="f">ع</div><div class="b"><img src="../img/covers/'+encodeURIComponent(c.id)+'.jpg?v=6" alt="غلاف '+TITLES[c.id]+'" loading="lazy"></div></div>';
+    d.innerHTML='<div class="in"><div class="f">ع</div><div class="b"><img src="../img/covers/'+encodeURIComponent(c.id)+'.jpg?v=7" alt="غلاف '+TITLES[c.id]+'" loading="lazy"></div></div>';
     d.dataset.id=c.id;
     d.addEventListener('click',function(){pick(d);});
     grid.appendChild(d);
@@ -147,7 +147,7 @@ build();
     else { var i=document.createElement('input'); i.value=u; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); note.hidden=false; }
   });
 })();
-</script><script src="../js/pwa.js?v=6" defer></script>
+</script><script src="../js/pwa.js?v=7" defer></script>
 <script>
 (function(){
   var b=document.getElementById('menuBtn'),d=document.getElementById('drawer'),s=document.getElementById('scrim'),x=document.getElementById('drawerClose');

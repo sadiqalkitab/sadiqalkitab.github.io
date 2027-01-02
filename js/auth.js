@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var cfg = window.MORO_SB;
-  if (!cfg) return;
+  if (!cfg || !cfg.url || !cfg.key) return;
   var KEY = "moro_session";
 
   function read() {
