@@ -429,3 +429,8 @@ a.more{color:var(--navy)}
 .ocard-t{display:block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--navy2);margin-top:10px}
 .ocard-n{display:block;font-size:12.5px;color:#5f6b7a;margin-top:2px}
 @media(max-width:520px){.ostrip{gap:14px}.ocard .bk3d{max-width:160px}.ocard-t{font-size:15px}}
+/* article sources list */
+.srclist{padding-inline-start:22px;margin:14px 0 18px;font-size:14.5px;line-height:1.9;color:#3b4a5b}
+.srclist li{margin-bottom:6px;word-break:break-word}
+.srclist a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.post a{color:var(--navy);text-decoration:underline}
