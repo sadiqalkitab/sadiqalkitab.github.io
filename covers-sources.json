@@ -1,6 +1,14 @@
 {
  "note": "مصادر الصور والأغلفة. كل صورة مسجّلة بمصدرها.",
- "author_portraits": {},
+ "author_portraits": {
+  "intisar-abdelmoneim": {
+   "file": "img/intisar-portrait.jpg",
+   "source_page": "https://www.arabworldbooks.com/ar/authors/intissar-abdulmonem",
+   "source_image": "https://www.arabworldbooks.com/uploads/2024/02/1707767267.jpg",
+   "note": "بورتريه من صفحة الكاتبة على منتدى الكتاب العربي، اختاره عمرو بنفسه (١ يناير ٢٠٢٧). تم قصّه بورتريه وتغميق خلفيته فقط، من غير تعديل في الملامح.",
+   "approved_by": "عمرو علي"
+  }
+ },
  "book_covers": {
   "دراكولا": {
    "file": "img/covers/دراكولا.jpg",
@@ -95,6 +103,246 @@
    "art": "Cover of A Princess of Mars by Edgar Rice Burroughs, published by McClurg.",
    "artist": "Frank E. Schoonover (illustration)",
    "source_page": "https://commons.wikimedia.org/wiki/File%3APrincess_of_Mars_large.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "هايدي": {
+   "file": "img/covers/هايدي.jpg",
+   "art": "This image shows the cover of the 8th edition of a book named \"Heidis Lehr- und Wanderjahre\", written by Johanna Spyri and published 1887 by Friedrich Andreas P",
+   "artist": "Original artist is unknown/uncredited. (Signed \"W C 84\")",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ASpyri_Heidi_Cover_1887.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "كتاب-الأدغال": {
+   "file": "img/covers/كتاب-الأدغال.jpg",
+   "art": "The book poster for \"The Jungle Book,\" by writer Rudyard Kipling, published by The Century Company, New York, $1.50. Courtesy of the New York Public Library Dig",
+   "artist": "Rudyard Kiping (The Century Company)",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AJungle_Book_Rudyard_Kipling_poster.jpeg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "روبنسون-كروزو": {
+   "file": "img/covers/روبنسون-كروزو.jpg",
+   "art": "Frontispiece of 1st edition of Robinson Cruose by Daniel Defoe from 1719. The artist who created the image is unknown but the engravers are \"Clark &amp; Pine\", ",
+   "artist": "Unknown authorUnknown author",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARobinson_Crusoe_1719_1st_edition.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "ترنيمة-عيد-الميلاد": {
+   "file": "img/covers/ترنيمة-عيد-الميلاد.jpg",
+   "art": "Charles Dickens: A Christmas Carol. In Prose. Being a Ghost Story of Christmas. With Illustrations by John Leech. London: Chapman &amp; Hall, 1843. First editio",
+   "artist": "Charles Dickens, Photographer: Heritage Auctions, Inc. Dallas, Texas",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACharles_Dickens-A_Christmas_Carol-Cloth-First_Edition_1843.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "الحالة-الغريبة-للدكتور-جيكل-والسيد-هايد": {
+   "file": "img/covers/الحالة-الغريبة-للدكتور-جيكل-والسيد-هايد.jpg",
+   "art": "The title page of the first London edition of Strange Case of Dr Jekyll and Mr Hyde, published in 1886. Although it has an All rights reserved notice, the copyr",
+   "artist": "Robert Louis Stevenson",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AJekyll_and_Hyde_Title.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "آلة-الزمن": {
+   "file": "img/covers/آلة-الزمن.jpg",
+   "art": "The Time Machine Book cover, written by H.G. Wells (1895)",
+   "artist": "",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ATimemachinebook.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "جين-إير": {
+   "file": "img/covers/جين-إير.jpg",
+   "art": "Title page, first edition, w:en:Jane Eyre.",
+   "artist": "Unknown authorUnknown author",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AJane_Eyre_title_page.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "آمال-عظيمة": {
+   "file": "img/covers/آمال-عظيمة.jpg",
+   "art": "Title page of first edition of \"Great Expectations\" by Charles Dickens",
+   "artist": "Chapman &amp; Hall",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AGreatexpectations_vol1.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "صورة-دوريان-جراي": {
+   "file": "img/covers/صورة-دوريان-جراي.jpg",
+   "art": "A picture of the cover of the July, 1890 edition of Lippincott's Monthly Magazine, where \"The Picture of Dorian Gray\" was first published (also simultaneously p",
+   "artist": "Unknown authorUnknown author",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALippincott_doriangray.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "بيتر-بان": {
+   "file": "img/covers/بيتر-بان.jpg",
+   "art": "Announcement of the original play (historical)",
+   "artist": "Unknown authorUnknown author",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APeter-pan-play-announcement.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "ساحر-أوز-العجيب": {
+   "file": "img/covers/ساحر-أوز-العجيب.jpg",
+   "art": "The title page of The Wonderful Wizard of Oz, also known as The Wizard of Oz, a 1900 children's novel written by L. Frank Baum and illustrated by W. W. Denslow.",
+   "artist": "William Wallace Denslow",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AThe_Wonderful_Wizard_of_Oz%2C_006.png",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "الريح-في-الصفصاف": {
+   "file": "img/covers/الريح-في-الصفصاف.jpg",
+   "art": "The cover art for the first edition release of The Wind in the Willows",
+   "artist": "W. Graham Robertson/Kenneth Grahame",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AThe_Wind_in_the_Willows_cover.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "حكايات-جريم": {
+   "file": "img/covers/حكايات-جريم.jpg",
+   "art": "File:Grimm's_Kinder-_und_Hausmärchen,_Erster_Theil_(1812).cover.jpg",
+   "artist": "",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AGrimm%27s_Kinder-_und_Hausm%C3%A4rchen%2C_Erster_Theil_%281812%29.cover.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "حكاية-بيتر-الأرنب": {
+   "file": "img/covers/حكاية-بيتر-الأرنب.jpg",
+   "art": "Cover of the first edition of The Tale of Peter Rabbit",
+   "artist": "Beatrix Potter",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APeter_Rabbit_first_edition_1902a.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "جزيرة-الكنز": {
+   "file": "img/covers/جزيرة-الكنز.jpg",
+   "art": "Title page of the first edition of Treasure Island",
+   "artist": "Robert Louis Stevenson",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ATreasure_Island_%28title_page%2C_1883%29.webp",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "الحديقة-السرّية": {
+   "file": "img/covers/الحديقة-السرّية.jpg",
+   "art": "Cover: The Secret Garden by Frances Hodgson Burnett (1849-1924). Publisher: New York: F.A. Stokes, 1911. *AC85 B9345 911s, Houghton Library, Harvard University",
+   "artist": "Maria Louise Kirk",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHoughton_AC85_B9345_911s_-_Secret_Garden%2C_1911_-_cover.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "نساء-صغيرات": {
+   "file": "img/covers/نساء-صغيرات.jpg",
+   "art": "Title page: Little Women (1868), by Louisa May Alcott (1832-1888). Boston: Roberts Brothers, 1868. *AC85.Aℓ194L.1869, Houghton Library, Harvard University",
+   "artist": "Louisa May Alcott (author), May Alcott (illustrator)",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHoughton_AC85.A%E2%84%93194L.1869_pt.2aa_-_Little_Women%2C_title.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "آنّي-في-جملون-أخضر": {
+   "file": "img/covers/آنّي-في-جملون-أخضر.jpg",
+   "art": "Cover of the first edition of Lucy Maud Montgomery's Anne of Green Gables",
+   "artist": "George Fort Gibbs (1870–1942) (Note: M. A. &amp; W. A. J. Claus did not illustra",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMontgomery_Anne_of_Green_Gables.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "الجمال-الأسود": {
+   "file": "img/covers/الجمال-الأسود.jpg",
+   "art": "Cover of the novel Black Beauty, first edition 1877, published by London: Jarrold and Sons",
+   "artist": "Unknown authorUnknown author",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABlackBeautyCoverFirstEd1877.jpeg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "خمسة-أطفال-وهي": {
+   "file": "img/covers/خمسة-أطفال-وهي.jpg",
+   "art": "1st edition front cover for Five Children and It",
+   "artist": "H. R. Millar (?)",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AFive_Children_and_It_%28novel%29_1st_ed.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "رحلات-جاليفر": {
+   "file": "img/covers/رحلات-جاليفر.jpg",
+   "art": "File:Gullivers_travels.jpg",
+   "artist": "",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AGullivers_travels.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "أطفال-الماء": {
+   "file": "img/covers/أطفال-الماء.jpg",
+   "art": "The Water-Babies, title page from first edition, 1863",
+   "artist": "The Rev. Charles Kinglsey",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AThe_Water-Babies%2C_title_page_from_first_edition%2C_1863.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "أطفال-السكة-الحديد": {
+   "file": "img/covers/أطفال-السكة-الحديد.jpg",
+   "art": "Title page of The Railway Children by Edith Nesbit (Wells Gardner, Darton and Co., London, 1906)",
+   "artist": "Scanned, encoded and edited by Perry Willett\nLibrary Electronic Text Resource Se",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANesbit-railway001.gif",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "الكتاب-الأصفر-للحكايات": {
+   "file": "img/covers/الكتاب-الأصفر-للحكايات.jpg",
+   "art": "File:Rumpelstiltskin.jpg",
+   "artist": "",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARumpelstiltskin.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "الكتاب-الأزرق-للحكايات": {
+   "file": "img/covers/الكتاب-الأزرق-للحكايات.jpg",
+   "art": "Sleeping Beauty is awoken. From the 1922 edition of the Blue Fairy Book.",
+   "artist": "Henry Justice Ford",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABeauty_Awakened_%28The_Sleeping_Beauty_in_the_Wood%29_%28HJ_Ford%29.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "بيتر-بان-في-حدائق-كنسينجتون": {
+   "file": "img/covers/بيتر-بان-في-حدائق-كنسينجتون.jpg",
+   "art": "First edition cover of Peter Pan in Kensington Gardens by J. M. Barrie",
+   "artist": "Illustration presumably by Arthur Rackham (1867 – 1939) for Hodder &amp; Stought",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APeter_Pan_in_Kensington_Gardens.jpg",
+   "license": "Public domain",
+   "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "كبرياء-وهوى": {
+   "file": "img/covers/كبرياء-وهوى.jpg",
+   "art": "«Such very superior dancing is not often seen» — رسم هيو تومسون لطبعة ١٨٩٤ من رواية كبرياء وهوى",
+   "artist": "Hugh Thomson (1860–1920)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Houghton_Typ_805.94.8320_-_Pride_and_Prejudice,_1894,_Hugh_Thomson_-_superior_dancing.jpg",
+   "license": "ملكية عامة (Public domain) — الرسام مات ١٩٢٠",
+   "note": "الرسم ملكية عامة، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "أليس-في-بلاد-العجائب": {
+   "file": "img/covers/أليس-في-بلاد-العجائب.jpg",
+   "art": "أليس والفلامنجو — رسم جون تينيل الأصلي لطبعة ١٨٦٥",
+   "artist": "John Tenniel (1820–1914)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_30.png",
+   "license": "ملكية عامة (Public domain) — الرسام مات ١٩١٤",
+   "note": "الرسم ملكية عامة، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "فرانكنشتاين": {
+   "file": "img/covers/فرانكنشتاين.jpg",
+   "art": "الواجهة الأصلية لطبعة ١٨٣١ — فيكتور يهرب من المخلوق",
+   "artist": "Theodor von Holst (1810–1844)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Frontispiece_to_Frankenstein_1831.jpg",
+   "license": "ملكية عامة (Public domain) — الرسام مات ١٨٤٤",
+   "note": "الرسم ملكية عامة، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
+  },
+  "حكايات-الأم-أوز": {
+   "file": "img/covers/حكايات-الأم-أوز.jpg",
+   "art": "Full-page illustration by Mabel Betsy Hill for The Most Popular Mother Goose Songs (1915)",
+   "artist": "Mabel Betsy Hill",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMabel-Betsy-Hill-illustration-Mother-Goose-1915.jpg",
    "license": "Public domain",
    "note": "الرسم ملكية عامة (المصدر مسجّل فوق)، والتلوين والمعالجة والخط العربي والتصميم من عبقرينو."
   }
