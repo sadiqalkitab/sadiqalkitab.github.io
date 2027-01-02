@@ -122,7 +122,7 @@
     var lp = document.getElementById("auLinkP");
     if (lp) {
       if (row) {
-        lp.innerHTML = '<a class="btn" href="author.html?u=' + encodeURIComponent(row.slug) + '">افتح صفحتي</a>' +
+        lp.innerHTML = '<a class="btn" href="https://sadiqalkitab.github.io/author.html?u=' + encodeURIComponent(row.slug) + '">افتح صفحتي</a>' +
           (row.hidden ? ' <span style="color:#8a6d1f">(مخفية دلوقتي)</span>' : "");
       } else { lp.textContent = "لسه بتجهز…"; }
     }
