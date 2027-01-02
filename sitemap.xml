@@ -228,4 +228,7 @@
   <url><loc>https://sadiqalkitab.github.io/competitions.html</loc></url>
   <url><loc>https://sadiqalkitab.github.io/competitions/katara-novel-2027.html</loc></url>
 <url><loc>https://sadiqalkitab.github.io/studio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://sadiqalkitab.github.io/games/candy.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://sadiqalkitab.github.io/games/mario.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://sadiqalkitab.github.io/games/subway.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

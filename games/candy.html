@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كاندي كراش — نسخة عبقرينو | ألعاب عبقرينو</title>
+<meta name="description" content="لعبة مطابقة حلوى: بدّل حلويين متجاورين واعمل ٣ في صف، اجمع النقاط قبل ما الحركات تخلص. نسخة عبقرينو من صنعنا.">
+<link rel="canonical" href="https://sadiqalkitab.github.io/games/candy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كاندي كراش — نسخة عبقرينو | ألعاب عبقرينو">
+<meta property="og:description" content="لعبة مطابقة حلوى: بدّل حلويين متجاورين واعمل ٣ في صف، اجمع النقاط قبل ما الحركات تخلص. نسخة عبقرينو من صنعنا.">
+<meta property="og:url" content="https://sadiqalkitab.github.io/games/candy.html">
+<meta name="theme-color" content="#12283F">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عبقرينو">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og.png">
+<link rel="stylesheet" href="../css/style.css?v=10">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og/candy.png"><meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og/candy.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8198645939493308" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <button class="burger" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 88 88" width="40" height="40"><circle cx="44" cy="44" r="38" fill="none" stroke="currentColor" stroke-width="5"/><text x="44" y="62" text-anchor="middle" font-family="Amiri, serif" font-size="46" font-weight="700" fill="currentColor">ع</text></svg></span>
+    <div class="brand">عبقرينو<small>مكتبة وخدمات الكاتب العربي</small></div>
+    <button class="loginbtn" id="loginBtn">تسجيل الدخول</button>
+  </div>
+  <nav class="main"><a href="../index.html">الرئيسية</a><a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../library.html">المكتبة</a><a href="../section-memoirs.html">المذكرات</a><a href="../authors.html">المؤلفون</a><a href="../publish.html">نشر الأعمال</a><a href="../workshop.html">الورشة</a><a href="../articles.html">مقالات</a><a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html" class="on">ألعاب</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a></nav>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="قائمة الموقع">
+  <div class="dr-h"><b>القائمة</b><button class="dr-x" id="drawerClose" aria-label="إغلاق">&#10005;</button></div>
+  <a href="../index.html">الرئيسية</a>
+  <a href="../library.html">المكتبة</a>
+  <a class="dr-sub" href="../library.html?cat=روايات عالمية">روايات عالمية</a>
+  <a class="dr-sub" href="../library.html?cat=كتب أطفال">كتب أطفال</a>
+  <a class="dr-sub" href="../section-memoirs.html">المذكرات والسير الذاتية</a>
+  <a href="../authors.html">المؤلفون</a>
+  <a href="../publish.html">نشر الأعمال</a>
+  <a href="../workshop.html">الورشة</a>
+  <a href="../articles.html">المقالات</a>
+  <a href="../services.html">الخدمات</a>
+  <a href="../competitions.html">مسابقات أدبية</a>
+  <a href="../puzzles.html">ألغاز</a>
+  <a href="../games.html">ألعاب</a>
+  <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a>
+  <a href="../writers.html">أدباء زمان</a>
+  <a href="../about.html">من نحن</a>
+  <a href="../contact.html">تواصل معنا</a>
+  <div class="dr-sep"></div>
+  <a class="dr-sub" href="../privacy.html">الخصوصية</a>
+  <a class="dr-sub" href="../terms.html">الشروط</a>
+  <a class="dr-sub" href="../copyright.html">حقوق الملكية</a>
+</aside>
+<main><div class="wrap">
+<style>
+.cwrap{max-width:520px;margin:0 auto}
+.chud{display:flex;gap:8px;justify-content:space-between;margin:0 0 12px;flex-wrap:wrap}
+.chud .box{background:#12283F;color:#F3E8D2;border-radius:14px;padding:8px 14px;font-weight:800;font-size:15px;flex:1 1 90px;text-align:center}
+.chud .box b{color:#C9A227;display:block;font-size:19px}
+.cgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#0e1f30;padding:8px;border-radius:16px;touch-action:manipulation}
+.ccell{aspect-ratio:1;border:0;border-radius:10px;background:#FBF7EC;font-size:min(6vw,30px);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,background .12s;padding:0}
+.ccell.sel{background:#C9A227;transform:scale(.92)}
+.ccell.pop{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(1.18)}to{transform:scale(1)}}
+.cbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cbar .gbtn{flex:1}
+.cmsg{text-align:center;font-weight:800;color:#12283F;margin:10px 0 0;min-height:24px}
+.cnote{color:#5b5b66;font-size:13px;line-height:1.8;margin-top:10px}
+</style>
+<div class="cwrap">
+  <div class="chud">
+    <div class="box">نقاطك <b id="cScore">0</b></div>
+    <div class="box">حركات <b id="cMoves">20</b></div>
+    <div class="box">المستوى <b id="cLevel">1</b></div>
+    <div class="box">أعلى نتيجة <b id="cBest">0</b></div>
+  </div>
+  <div class="cgrid" id="cGrid" role="grid" aria-label="شبكة الحلوى"></div>
+  <p class="cmsg" id="cMsg">اضغط على حلوى وبعدين على اللي جنبها عشان تبدّلهم — لازم تعمل ٣ في صف.</p>
+  <div class="cbar"><button class="gbtn" id="cNew" type="button">لعبة جديدة</button><button class="gbtn ghost" id="cShuffle" type="button">خلط الشبكة</button></div>
+  <p class="cnote">كاندي كراش — نسخة عبقرينو: لعبة مطابقة حلوى من صنعنا بكود ورسومات إحنا عاملينها، مش اللعبة الأصلية ولا ليها أي علاقة بيها. الهدف: توصل للنقاط المطلوبة قبل ما الحركات تخلص.</p>
+</div>
+<script>
+(function(){
+"use strict";
+var N=8,TYPES=['🍬','🍭','🍫','🍩','🧁','🍪'],KEY='abq_candy_best';
+var grid=[],score=0,moves=20,target=600,level=1,sel=-1,busy=false,best=+(localStorage.getItem(KEY)||0);
+var G=document.getElementById('cGrid'),msg=document.getElementById('cMsg');
+var elScore=document.getElementById('cScore'),elMoves=document.getElementById('cMoves'),elLevel=document.getElementById('cLevel'),elBest=document.getElementById('cBest');
+elBest.textContent=best;
+function idx(r,c){return r*N+c}
+function randType(){return Math.floor(Math.random()*TYPES.length)}
+function makeGrid(){
+  grid=[];
+  for(var r=0;r<N;r++){grid.push([]);for(var c=0;c<N;c++){
+    var t=randType(),guard=0;
+    while(guard++<30&&((c>=2&&grid[r][c-1]===t&&grid[r][c-2]===t)||(r>=2&&grid[r-1][c]===t&&grid[r-2][c]===t))) t=randType();
+    grid[r][c]=t;
+  }}
+}
+function build(){
+  G.innerHTML='';
+  for(var i=0;i<N*N;i++){
+    var b=document.createElement('button');
+    b.type='button';b.className='ccell';b.setAttribute('role','gridcell');
+    b.dataset.i=i;
+    b.addEventListener('click',function(e){tap(+e.currentTarget.dataset.i)});
+    G.appendChild(b);
+  }
+  paint();
+}
+function paint(){
+  var cells=G.children;
+  for(var i=0;i<N*N;i++){
+    var t=grid[Math.floor(i/N)][i%N];
+    var c=cells[i];
+    if(c.textContent!==TYPES[t])c.textContent=TYPES[t];
+    c.classList.toggle('sel',i===sel);
+    c.setAttribute('aria-label','حلوى '+TYPES[t]);
+  }
+  elScore.textContent=score;elMoves.textContent=moves;elLevel.textContent=level;elBest.textContent=best;
+}
+function adjacent(a,b){
+  var ra=Math.floor(a/N),ca=a%N,rb=Math.floor(b/N),cb=b%N;
+  return Math.abs(ra-rb)+Math.abs(ca-cb)===1;
+}
+function findMatches(){
+  var set={};
+  for(var r=0;r<N;r++){
+    var run=1;
+    for(var c=1;c<=N;c++){
+      if(c<N&&grid[r][c]===grid[r][c-1])run++;
+      else{if(run>=3)for(var k=c-run;k<c;k++)set[r*N+k]=1;run=1;}
+    }
+  }
+  for(var c2=0;c2<N;c2++){
+    var run2=1;
+    for(var r2=1;r2<=N;r2++){
+      if(r2<N&&grid[r2][c2]===grid[r2-1][c2])run2++;
+      else{if(run2>=3)for(var k2=r2-run2;k2<r2;k2++)set[k2*N+c2]=1;run2=1;}
+    }
+  }
+  return Object.keys(set).map(Number);
+}
+function swap(a,b){
+  var ra=Math.floor(a/N),ca=a%N,rb=Math.floor(b/N),cb=b%N;
+  var t=grid[ra][ca];grid[ra][ca]=grid[rb][cb];grid[rb][cb]=t;
+}
+function collapse(){
+  for(var c=0;c<N;c++){
+    var write=N-1;
+    for(var r=N-1;r>=0;r--){
+      if(grid[r][c]!==-1){grid[write][c]=grid[r][c];write--;}
+    }
+    for(var r2=write;r2>=0;r2--)grid[r2][c]=randType();
+  }
+}
+function resolve(){
+  var total=0,chain=0;
+  while(true){
+    var m=findMatches();
+    if(!m.length)break;
+    chain++;
+    total+=m.length*10*chain;
+    m.forEach(function(i){grid[Math.floor(i/N)][i%N]=-1;});
+    collapse();
+    paint();
+  }
+  return total;
+}
+function hasMoves(){
+  for(var i=0;i<N*N;i++){
+    var r=Math.floor(i/N),c=i%N;
+    if(c<N-1){swap(i,i+1);var m=findMatches();swap(i,i+1);if(m.length)return true;}
+    if(r<N-1){swap(i,i+N);var m2=findMatches();swap(i,i+N);if(m2.length)return true;}
+  }
+  return false;
+}
+function shuffleGrid(){
+  makeGrid();score=Math.max(0,score-50);paint();msg.textContent='خلطت الشبكة — خسرت ٥٠ نقطة.';
+}
+function tap(i){
+  if(busy)return;
+  if(sel<0){sel=i;paint();return;}
+  if(sel===i){sel=-1;paint();return;}
+  if(!adjacent(sel,i)){sel=i;paint();return;}
+  var a=sel;sel=-1;busy=true;
+  swap(a,i);
+  var m=findMatches();
+  if(!m.length){
+    swap(a,i);paint();msg.textContent='التبديل ده مش بيعمل ٣ في صف — جرّب غيره.';busy=false;return;
+  }
+  moves--;paint();
+  var gained=resolve();
+  score+=gained;
+  if(score>best){best=score;localStorage.setItem(KEY,best);}
+  paint();
+  if(score>=target){level++;target=Math.round(target*1.5);moves+=10;msg.textContent='تمام! المستوى '+level+' — الهدف بقى '+target+' نقطة.';}
+  else if(moves<=0){msg.textContent='خلصت الحركات. نتيجتك '+score+' — أعلى نتيجة '+best+'.';}
+  else if(!hasMoves()){makeGrid();msg.textContent='مفيش حركات ممكنة — الشبكة اتخلطت.';}
+  else msg.textContent='+'+gained+' نقطة.';
+  busy=false;
+}
+function reset(){
+  makeGrid();score=0;moves=20;target=600;level=1;sel=-1;busy=false;
+  paint();msg.textContent='لعبة جديدة — هدفك ٦٠٠ نقطة في ٢٠ حركة.';
+  if(!hasMoves())makeGrid(),paint();
+}
+document.getElementById('cNew').addEventListener('click',reset);
+document.getElementById('cShuffle').addEventListener('click',function(){if(!busy)shuffleGrid();});
+makeGrid();build();reset();
+window.CANDY={getScore:function(){return score},getMoves:function(){return moves},grid:function(){return grid},tap:tap,swap:swap,findMatches:findMatches,reset:reset};
+})();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <div class="fnav">
+    <a href="../library.html">المكتبة</a><a href="../section-memoirs.html">المذكرات</a><a href="../articles.html">مقالات</a>
+    <a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html">ألعاب</a><a href="../publish.html">انشر عملك</a>
+    <a href="../authors.html">المؤلفون</a><a href="../workshop.html">الورشة</a>
+    <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a>
+    <a href="../privacy.html">الخصوصية</a><a href="../terms.html">الشروط</a><a href="../copyright.html">حقوق الملكية</a>
+  </div>
+  <div>عبقرينو — مكتبة كتب ملكية عامة وخدمات تحرير وتدقيق وتنسيق وأغلفة. كل الكتب المعروضة نسخ ملكية عامة، وكل المقالات مكتوبة لنا.</div>
+</div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('shareBtn'); if(!btn) return;
+  var m=document.getElementById('shModal'), note=document.getElementById('shNote');
+  function url(){return location.href}
+  function title(){return document.title}
+  function fill(){
+    var u=encodeURIComponent(url()), t=encodeURIComponent(title());
+    var map={whatsapp:'https://wa.me/?text='+t+'%20'+u,
+             facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+             telegram:'https://t.me/share/url?url='+u+'&text='+t,
+             x:'https://twitter.com/intent/tweet?url='+u+'&text='+t};
+    m.querySelectorAll('[data-net]').forEach(function(a){a.href=map[a.getAttribute('data-net')]});
+  }
+  function open(){ fill(); m.hidden=false; }
+  function close(){ m.hidden=true; note.hidden=true; }
+  btn.addEventListener('click',function(){
+    if(navigator.share){ navigator.share({title:title(),url:url()}).catch(function(){open()}); }
+    else { open(); }
+  });
+  document.getElementById('shClose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.getElementById('shCopy').addEventListener('click',function(){
+    var u=url();
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){note.hidden=false}); }
+    else { var i=document.createElement('input'); i.value=u; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); note.hidden=false; }
+  });
+})();
+</script><script src="../js/pwa.js?v=6" defer></script>
+<script>
+(function(){
+  var b=document.getElementById('menuBtn'),d=document.getElementById('drawer'),s=document.getElementById('scrim'),x=document.getElementById('drawerClose');
+  function open(){d.hidden=false;s.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('dr-open')}
+  function close(){d.hidden=true;s.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('dr-open')}
+  if(b)b.addEventListener('click',open);
+  if(x)x.addEventListener('click',close);
+  if(s)s.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var lb=document.getElementById('loginBtn');
+  if(lb)lb.addEventListener('click',function(){ if(window.MoroAccount){MoroAccount.open();} else {location.href='services.html#account';} });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9584fb19791347dca79187efe2915d98"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="../js/gate.js?v=1" defer></script>
+</body>
+</html>
