@@ -7,7 +7,7 @@
   function base() { return ROOT; }
   function loadScripts(cb) {
     if (loaded || window.MoroAuth) { cb && cb(); return; }
-    var list = ["js/config.js", "js/auth.js", "js/account.js", "js/authors.js"];
+    var list = ["js/config.js?v=1", "js/auth.js?v=3", "js/account.js?v=2", "js/authors.js?v=2"];
     var i = 0;
     (function next() {
       if (i >= list.length) { loaded = true; cb && cb(); return; }
@@ -36,7 +36,7 @@
     b.addEventListener("click", function (e) { e.preventDefault(); open(); });
     var s = null;
     try { s = JSON.parse(localStorage.getItem("moro_session") || "null"); } catch (e) {}
-    if (s && s.user) b.textContent = "حسابي";
+    if (s && s.user) { b.textContent = "حسابي"; ensurePanel(); loadScripts(); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   window.ABQOpenAccount = open;
