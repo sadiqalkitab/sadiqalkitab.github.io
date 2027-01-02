@@ -527,3 +527,11 @@ a.more{color:var(--navy)}
 .gcardbox .ico{font-size:34px;line-height:1}
 .gcardbox b{display:block;font-size:20px;margin:8px 0 6px;color:#12283F}
 .gcardbox span{font-size:14.5px;color:#5b6b7c;line-height:1.7}
+
+/* section pages (المذكرات / الروايات / أدب الأطفال) */
+.secfilters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.secfilters select{padding:10px 12px;border-radius:12px;border:1px solid #dfe6ee;background:#fff;font-family:inherit;font-size:15px;color:var(--navy2)}
+.secfilters select:focus{outline:2px solid rgba(201,162,39,.55);outline-offset:1px}
+.secmem{margin:30px 0 10px}
+.secmem .books{grid-template-columns:repeat(2,1fr)}
+@media(min-width:620px){.secmem .books{grid-template-columns:repeat(3,1fr)}}
