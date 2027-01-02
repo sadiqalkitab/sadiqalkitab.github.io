@@ -16,7 +16,9 @@ function ready(){
     var d=document.createElement('p');
     d.className='gnote';d.style.cssText='background:#FBF7EC;border:1px solid #e6dfcd;border-radius:12px;padding:12px;margin:10px 0;color:#12283F;font-weight:700';
     d.textContent=MSG;
-    (sh.querySelector('.sheet-h')||sh).parentNode.insertBefore(d,sh);
+    var host=document.getElementById('acForm');
+    if(host&&host.parentNode) host.parentNode.insertBefore(d,host);
+    else sh.appendChild(d);
   }
   window.MoroAccount=window.MoroAccount||{open:function(){
     var sh=document.getElementById('account');

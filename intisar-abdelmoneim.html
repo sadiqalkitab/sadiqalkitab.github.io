@@ -418,5 +418,6 @@ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add(
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -60px 0px'});
 els.forEach(function(e){io.observe(e)});})();
 </script>
+<script src="js/gate.js?v=1" defer></script>
 </body>
 </html>
