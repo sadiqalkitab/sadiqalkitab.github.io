@@ -434,3 +434,8 @@ a.more{color:var(--navy)}
 .srclist li{margin-bottom:6px;word-break:break-word}
 .srclist a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
 .post a{color:var(--navy);text-decoration:underline}
+/* library search */
+.libsearch{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+.libsearch input{flex:1 1 260px;padding:11px 14px;border-radius:12px;border:1px solid #dfe6ee;font-family:inherit;font-size:15px;background:#fff;color:var(--navy2)}
+.libsearch input:focus{outline:2px solid rgba(201,162,39,.55);outline-offset:1px}
+.lib-count{font-size:14px;color:#5f6b7a}
