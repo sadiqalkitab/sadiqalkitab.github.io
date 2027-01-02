@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://sadiqalkitab.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og.png">
-<link rel="stylesheet" href="../css/style.css?v=7">
+<link rel="stylesheet" href="../css/style.css?v=8">
 <meta property="og:image" content="https://sadiqalkitab.github.io/img/og/tictactoe.png"><meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og/tictactoe.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8198645939493308" crossorigin="anonymous"></script>
 </head>
@@ -64,82 +64,135 @@
 <div class="gwrap">
 <div class="ghead"><a class="gback" href="../games.html">كل الألعاب</a>
 <div class="gscores"><div class="gscore">فوزك <b id="w">0</b></div><div class="gscore">فوز الكمبيوتر <b id="l">0</b></div><div class="gscore">تعادل <b id="d">0</b></div></div></div>
-<div class="glevels"><button data-l="easy">سهل</button><button data-l="mid" class="on">متوسط</button><button data-l="hard">صعب</button></div>
+<div class="glevels"><button type="button" data-l="easy">سهل</button><button type="button" data-l="mid" class="on">متوسط</button><button type="button" data-l="hard">صعب</button></div>
 <div class="gttt" id="board"></div>
 <p class="gnote" id="msg" style="text-align:center;font-weight:700;color:#12283F">دورك — إنت ✕ والكمبيوتر ◯</p>
-<div style="text-align:center"><button class="gbtn ghost" id="again">لعبة جديدة</button></div>
+<div style="text-align:center"><button class="gbtn ghost" id="again" type="button">لعبة جديدة</button></div>
 <p class="gnote">المستوى الصعب مابيغلطش: أفضل نتيجة معاه التعادل. النتايج محفوظة في المتصفح.</p>
 </div>
 <script>
 (function(){
 var B=document.getElementById('board'),msg=document.getElementById('msg');
-var W=['012','345','678','036','147','258','048','246'];
-var s=['','','','','','','','',''],over=false,level='mid',busy=false;
+var LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+var s,over,busy,level,winLine;
 var K={w:'abq_ttt_w',l:'abq_ttt_l',d:'abq_ttt_d'};
-function load(){['w','l','d'].forEach(function(k){document.getElementById(k).textContent=+(localStorage.getItem(K[k])||0);});}
-function bump(k){localStorage.setItem(K[k],(+(localStorage.getItem(K[k])||0))+1);load();}
-function winner(x){
-  for(var i=0;i<W.length;i++){var t=W[i];if(x[t[0]]&&x[t[0]]===x[t[1]]&&x[t[1]]===x[t[2]])return x[t[0]];}
-  return x.indexOf('')<0?'draw':'';
+var el={w:document.getElementById('w'),l:document.getElementById('l'),d:document.getElementById('d')};
+
+function loadScores(){
+  el.w.textContent=+(localStorage.getItem(K.w)||0);
+  el.l.textContent=+(localStorage.getItem(K.l)||0);
+  el.d.textContent=+(localStorage.getItem(K.d)||0);
 }
+function bump(k){
+  localStorage.setItem(K[k],(+(localStorage.getItem(K[k])||0))+1);
+  loadScores();
+}
+/* ---- rules ---- */
+function result(b){
+  for(var i=0;i<LINES.length;i++){
+    var l=LINES[i];
+    if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return {w:b[l[0]],line:l};
+  }
+  for(var j=0;j<9;j++)if(!b[j])return null;
+  return {w:'draw',line:[]};
+}
+/* ---- computer ---- */
+function freeCells(b){var f=[];for(var i=0;i<9;i++)if(!b[i])f.push(i);return f;}
+function lineMove(b,pl){
+  for(var i=0;i<LINES.length;i++){
+    var l=LINES[i],c=[b[l[0]],b[l[1]],b[l[2]]];
+    var mine=0,empty=-1;
+    for(var j=0;j<3;j++){if(c[j]===pl)mine++;else if(!c[j])empty=l[j];}
+    if(mine===2&&empty>-1)return empty;
+  }
+  return -1;
+}
+function minimax(b,turn,depth){
+  var r=result(b);
+  if(r){if(r.w==='O')return 10-depth;if(r.w==='X')return depth-10;return 0;}
+  var f=freeCells(b),i,best;
+  if(turn==='O'){best=-99;for(i=0;i<f.length;i++){b[f[i]]='O';best=Math.max(best,minimax(b,'X',depth+1));b[f[i]]='';}return best;}
+  best=99;for(i=0;i<f.length;i++){b[f[i]]='X';best=Math.min(best,minimax(b,'O',depth+1));b[f[i]]='';}return best;
+}
+function chooseMove(b,lev){
+  var f=freeCells(b);
+  if(!f.length)return -1;
+  if(lev==='easy')return f[Math.floor(Math.random()*f.length)];
+  var win=lineMove(b,'O');if(win>-1)return win;          /* كسب لو يقدر */
+  var blk=lineMove(b,'X');if(blk>-1)return blk;          /* يسد على اللاعب */
+  if(lev==='mid'){
+    if(!b[4])return 4;
+    var corners=[0,2,6,8].filter(function(i){return !b[i];});
+    if(corners.length&&Math.random()<0.7)return corners[Math.floor(Math.random()*corners.length)];
+    return f[Math.floor(Math.random()*f.length)];
+  }
+  var bestVal=-99,bestMove=f[0];
+  for(var i=0;i<f.length;i++){
+    b[f[i]]='O';var v=minimax(b,'X',0);b[f[i]]='';
+    if(v>bestVal){bestVal=v;bestMove=f[i];}
+  }
+  return bestMove;
+}
+/* ---- ui ---- */
 function render(){
   B.innerHTML='';
-  s.forEach(function(v,i){
+  for(var i=0;i<9;i++){
+    var v=s[i];
     var b=document.createElement('button');
-    b.textContent=v==='X'?'✕':v==='O'?'◯':'';
-    if(v==='X')b.className='x';
-    b.disabled=!!v||over;
-    b.addEventListener('click',function(){play(i);});
+    b.type='button';
+    b.textContent=v==='X'?'✕':(v==='O'?'◯':'');
+    b.className=(v==='X'?'x':(v==='O'?'o':''))+((winLine&&winLine.indexOf(i)>-1)?' win':'');
+    b.disabled=!!v||over||busy;
+    b.setAttribute('aria-label','مربع '+(i+1)+(v?(' — '+(v==='X'?'إنت':'الكمبيوتر')):' فاضي'));
+    (function(idx){b.addEventListener('click',function(){play(idx);});})(i);
     B.appendChild(b);
-  });
+  }
+}
+function done(r){
+  over=true;busy=false;
+  if(r.w==='X'){msg.textContent='كسبت! 🎉';bump('w');}
+  else if(r.w==='O'){msg.textContent='الكمبيوتر كسب — جرّب تاني';bump('l');}
+  else{msg.textContent='تعادل — مفيش فايز';bump('d');}
+  winLine=r.line;
+  render();
 }
 function play(i){
   if(over||busy||s[i])return;
-  s[i]='X';var r=winner(s);render();
+  s[i]='X';
+  var r=result(s);
   if(r)return done(r);
-  busy=true;msg.textContent='الكمبيوتر بيفكر…';
-  setTimeout(function(){var m=best(s,level);if(m>-1)s[m]='O';busy=false;var r2=winner(s);render();if(r2)return done(r2);msg.textContent='دورك';},260);
+  busy=true;msg.textContent='الكمبيوتر بيفكر…';render();
+  setTimeout(function(){
+    if(over){busy=false;return;}
+    var m=chooseMove(s,level);
+    if(m>-1&&!s[m])s[m]='O';
+    busy=false;
+    var r2=result(s);
+    if(r2)return done(r2);
+    msg.textContent='دورك';
+    render();
+  },280);
 }
-function done(r){
-  over=true;
-  if(r==='X'){msg.textContent='كسبت!';bump('w');}
-  else if(r==='O'){msg.textContent='الكمبيوتر كسب — جرّب تاني';bump('l');}
-  else {msg.textContent='تعادل';bump('d');}
+function newGame(){
+  s=['','','','','','','','',''];
+  over=false;busy=false;winLine=null;
+  msg.textContent='دورك — إنت ✕ والكمبيوتر ◯';
   render();
 }
-function best(x,lev){
-  var free=[];x.forEach(function(v,i){if(!v)free.push(i);});
-  if(lev==='easy'){return free[Math.floor(Math.random()*free.length)];}
-  function find(pl){for(var i=0;i<W.length;i++){var t=W[i].split('').map(Number);var c=t.map(function(j){return x[j];});
-    if(c.filter(function(v){return v===pl;}).length===2&&c.indexOf('')>-1)return t[c.indexOf('')];}return -1;}
-  var win=find('O');if(win>-1)return win;
-  var blk=find('X');if(blk>-1)return blk;
-  if(lev==='mid'){
-    if(!x[4])return 4;
-    var corners=[0,2,6,8].filter(function(i){return !x[i];});
-    return corners.length?corners[Math.floor(Math.random()*corners.length)]:free[Math.floor(Math.random()*free.length)];
-  }
-  var bv=-99,bm=-1;
-  free.forEach(function(i){x[i]='O';var v=mini(x,0,false);x[i]='';
-    if(v>bv){bv=v;bm=i;}});
-  return bm;
+function setLevel(l){
+  level=l;
+  var bs=document.querySelectorAll('.glevels button');
+  for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].getAttribute('data-l')===l?'on':'');
+  newGame();
 }
-function mini(x,d,max){
-  var r=winner(x);
-  if(r==='O')return 10-d;if(r==='X')return d-10;if(r==='draw')return 0;
-  var free=[];x.forEach(function(v,i){if(!v)free.push(i);});
-  if(max){var bv=-99;free.forEach(function(i){x[i]='O';bv=Math.max(bv,mini(x,d+1,false));x[i]='';});return bv;}
-  var bl=99;free.forEach(function(i){x[i]='X';bl=Math.min(bl,mini(x,d+1,true));x[i]='';});return bl;
+var lv=document.querySelectorAll('.glevels button');
+for(var i=0;i<lv.length;i++){
+  (function(b){b.addEventListener('click',function(){setLevel(b.getAttribute('data-l'));});})(lv[i]);
 }
-document.querySelectorAll('.glevels button').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.querySelectorAll('.glevels button').forEach(function(o){o.classList.remove('on');});
-    b.classList.add('on');level=b.dataset.l;newGame();
-  });
-});
-function newGame(){s=['','','','','','','','',''];over=false;busy=false;msg.textContent='دورك — إنت ✕ والكمبيوتر ◯';render();}
 document.getElementById('again').addEventListener('click',newGame);
-load();newGame();
+level='mid';
+loadScores();
+newGame();
 })();
 </script>
 <div class="sharebar"><button type="button" class="btn sharebtn" id="shareBtn">مشاركة الصفحة</button></div><div class="shmodal" id="shModal" hidden><div class="shbox" role="dialog" aria-label="مشاركة"><div class="shh"><b>مشاركة الصفحة</b><button type="button" class="shx" id="shClose" aria-label="إغلاق">&#10005;</button></div><a class="shl" data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a><a class="shl" data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="shl" data-net="telegram" href="#" target="_blank" rel="noopener">تيليجرام</a><a class="shl" data-net="x" href="#" target="_blank" rel="noopener">X</a><button type="button" class="shl" id="shCopy">انسخ اللينك</button><div class="shnote" id="shNote" hidden>اتنسخ اللينك</div></div></div>

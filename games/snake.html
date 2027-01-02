@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لعبة الدودة | ألعاب عبقرينو</title>
-<meta name="description" content="لعبة الدودة على عبقرينو: لمّ التفاح الدهبي والدودة تطول، سرعة تزيد تدريجيًا. أسهم على الشاشة وسحب بالإصبع، وأعلى نتيجة محفوظة في المتصفح.">
+<meta name="description" content="لعبة الدودة على عبقرينو: لمّ التفاح الدهبي والدودة تطول، سرعة تزيد تدريجيًا. تحكم بسحب الإصبع على اللوحة، وأعلى نتيجة محفوظة في المتصفح.">
 <link rel="canonical" href="https://sadiqalkitab.github.io/games/snake.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="لعبة الدودة | ألعاب عبقرينو">
-<meta property="og:description" content="لعبة الدودة على عبقرينو: لمّ التفاح الدهبي والدودة تطول، سرعة تزيد تدريجيًا. أسهم على الشاشة وسحب بالإصبع، وأعلى نتيجة محفوظة في المتصفح.">
+<meta property="og:description" content="لعبة الدودة على عبقرينو: لمّ التفاح الدهبي والدودة تطول، سرعة تزيد تدريجيًا. تحكم بسحب الإصبع على اللوحة، وأعلى نتيجة محفوظة في المتصفح.">
 <meta property="og:url" content="https://sadiqalkitab.github.io/games/snake.html">
 <meta name="theme-color" content="#12283F">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://sadiqalkitab.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og.png">
-<link rel="stylesheet" href="../css/style.css?v=7">
+<link rel="stylesheet" href="../css/style.css?v=8">
 <meta property="og:image" content="https://sadiqalkitab.github.io/img/og/snake.png"><meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og/snake.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8198645939493308" crossorigin="anonymous"></script>
 </head>
@@ -64,93 +64,215 @@
 <div class="gwrap">
 <div class="ghead"><a class="gback" href="../games.html">كل الألعاب</a>
 <div class="gscores"><div class="gscore">نتيجتك <b id="sc">0</b></div><div class="gscore">أعلى نتيجة <b id="best">0</b></div></div></div>
-<div class="gboard">
-<canvas id="cv" class="gcanvas" width="360" height="360" aria-label="لعبة الدودة"></canvas>
+<div class="gboard" id="board">
+<canvas id="cv" class="gcanvas" width="420" height="420" aria-label="لعبة الدودة"></canvas>
 <div class="gover" id="ov"><div><h3 id="ovt" style="margin:0 0 8px;font-size:26px">خلصت اللعبة</h3><p id="ovs" style="margin:0 0 14px;color:#E3C46A;font-size:18px"></p><button class="gbtn" id="again">العب تاني</button></div></div>
 </div>
-<div class="gpad" aria-hidden="false">
-<button class="up" data-d="u" aria-label="فوق">▲</button>
-<button class="left" data-d="l" aria-label="شمال">◀</button>
-<button class="down" data-d="d" aria-label="تحت">▼</button>
-<button class="right" data-d="r" aria-label="يمين">▶</button>
-</div>
-<p class="gnote">اكل التفاح الدهبي والدودة تطول. كل تفاحة تزوّد السرعة شوية. على الموبايل اسحب بإصبعك على الشاشة، وعلى الكمبيوتر استخدم الأسهم.</p>
+<p class="gnote">اسحب بإصبعك على اللوحة (فوق/تحت/يمين/شمال) عشان تلف الدودة — مفيش أزرار على الشاشة. كل تفاحة تزوّد السرعة شوية. على الكمبيوتر استخدم أسهم الكيبورد أو اسحب بالماوس.</p>
 </div>
 <script>
 (function(){
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var N=18,cell=cv.width/N;
-var scEl=document.getElementById('sc'),bestEl=document.getElementById('best'),ov=document.getElementById('ov'),ovs=document.getElementById('ovs');
+var scEl=document.getElementById('sc'),bestEl=document.getElementById('best'),
+    ov=document.getElementById('ov'),ovt=document.getElementById('ovt'),ovs=document.getElementById('ovs'),
+    againBtn=document.getElementById('again'),board=document.getElementById('board');
 var KEY='abq_snake_best';
-var best=+(localStorage.getItem(KEY)||0); bestEl.textContent=best;
-var snake,dir,nextDir,food,score,alive,speed,timer,last;
-function reset(){
-  snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];dir={x:1,y:0};nextDir={x:1,y:0};
-  score=0;alive=true;speed=210;scEl.textContent='0';ov.classList.remove('on');placeFood();draw();
-  clearInterval(timer);timer=setInterval(step,speed);
-}
+var best=+(localStorage.getItem(KEY)||0);bestEl.textContent=best;
+var snake,prev,dir,nextDir,food,score,speed,acc,last,state;
+
 function placeFood(){
   do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};}
   while(snake.some(function(s){return s.x===food.x&&s.y===food.y;}));
 }
+function reset(){
+  snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];
+  prev=snake.map(function(s){return{x:s.x,y:s.y}});
+  dir={x:1,y:0};nextDir={x:1,y:0};
+  score=0;scEl.textContent='0';speed=200;acc=0;state='ready';
+  placeFood();
+  ovt.textContent='الدودة مستنية';
+  ovs.textContent='اسحب بإصبعك على اللوحة عشان تبدأ';
+  againBtn.style.display='none';
+  ov.classList.add('on');ov.classList.add('ready');
+}
+function over(){
+  state='over';
+  if(score>best){best=score;localStorage.setItem(KEY,best);bestEl.textContent=best;}
+  ovt.textContent='خلصت اللعبة';
+  ovs.textContent='نتيجتك '+score+' — أعلى نتيجة '+best;
+  againBtn.style.display='inline-block';
+  ov.classList.add('on');ov.classList.remove('ready');
+}
+function begin(){
+  if(state!=='ready')return;
+  state='run';acc=0;
+  ov.classList.remove('on');ov.classList.remove('ready');
+}
 function step(){
-  if(!alive)return;
   dir=nextDir;
   var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-  if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y;})){return over();}
+  var hitSelf=snake.some(function(s,i){return i<snake.length-1&&s.x===h.x&&s.y===h.y;});
+  if(h.x<0||h.y<0||h.x>=N||h.y>=N||hitSelf){return over();}
+  prev=snake.map(function(s){return{x:s.x,y:s.y}});
   snake.unshift(h);
   if(h.x===food.x&&h.y===food.y){
     score+=10;scEl.textContent=score;placeFood();
-    if(speed>95){speed-=8;clearInterval(timer);timer=setInterval(step,speed);}
-  } else snake.pop();
-  draw();
-}
-function over(){
-  alive=false;clearInterval(timer);
-  if(score>best){best=score;localStorage.setItem(KEY,best);bestEl.textContent=best;}
-  ovs.textContent='نتيجتك '+score+' — أعلى نتيجة '+best;
-  ov.classList.add('on');
-}
-function draw(){
-  ctx.fillStyle='#0E2237';ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.strokeStyle='rgba(227,196,106,.08)';ctx.lineWidth=1;
-  for(var i=1;i<N;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,cv.height);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(cv.width,i*cell);ctx.stroke();}
-  var r=cell*0.42;
-  ctx.fillStyle='#E3C46A';ctx.beginPath();
-  ctx.arc(food.x*cell+cell/2,food.y*cell+cell/2,r,0,7);ctx.fill();
-  for(var j=snake.length-1;j>=0;j--){
-    var s=snake[j];ctx.fillStyle=j===0?'#E3C46A':'#2f5a86';
-    var pad=j===0?1:2;
-    ctx.beginPath();
-    var x=s.x*cell+pad,y=s.y*cell+pad,w=cell-pad*2;
-    if(ctx.roundRect){ctx.roundRect(x,y,w,w,6);}else{ctx.rect(x,y,w,w);}
-    ctx.fill();
+    if(speed>95)speed-=7;
+  }else{
+    snake.pop();
   }
 }
 function turn(d){
   var m={u:{x:0,y:-1},d:{x:0,y:1},l:{x:-1,y:0},r:{x:1,y:0}}[d];
   if(!m)return;
+  if(state==='over')return;
   if(m.x===-dir.x&&m.y===-dir.y)return;
   nextDir=m;
+  begin();
 }
-document.querySelectorAll('.gpad button').forEach(function(b){b.addEventListener('click',function(){turn(b.dataset.d);});});
-document.addEventListener('keydown',function(e){
-  var k=e.key;
-  if(k==='ArrowUp'||k==='w'){turn('u');e.preventDefault();}
-  else if(k==='ArrowDown'||k==='s'){turn('d');e.preventDefault();}
-  else if(k==='ArrowLeft'||k==='a'){turn('l');e.preventDefault();}
-  else if(k==='ArrowRight'||k==='d'){turn('r');e.preventDefault();}
-});
-var sx=0,sy=0;
-cv.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
-cv.addEventListener('touchend',function(e){
-  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+/* ---------- drawing ---------- */
+function lerp(a,b,t){return a+(b-a)*t;}
+function mix(c1,c2,t){return [Math.round(lerp(c1[0],c2[0],t)),Math.round(lerp(c1[1],c2[1],t)),Math.round(lerp(c1[2],c2[2],t))];}
+function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+var C_TAIL=[31,74,110],C_MID=[52,110,160],C_HEAD=[227,196,106];
+function segColor(i,len){
+  var k=Math.pow(1-i/Math.max(1,len-1),1.5); /* 1 at head */
+  return k<0.55?mix(C_TAIL,C_MID,k/0.55):mix(C_MID,C_HEAD,(k-0.55)/0.45);
+}
+function drawGrid(){
+  ctx.fillStyle='#0E2237';ctx.fillRect(0,0,cv.width,cv.height);
+  var g=ctx.createRadialGradient(cv.width/2,cv.height/2,40,cv.width/2,cv.height/2,cv.width*0.75);
+  g.addColorStop(0,'rgba(27,58,92,.55)');g.addColorStop(1,'rgba(9,22,36,.85)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='rgba(227,196,106,.07)';ctx.lineWidth=1;
+  for(var i=1;i<N;i++){
+    ctx.beginPath();ctx.moveTo(i*cell+.5,0);ctx.lineTo(i*cell+.5,cv.height);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i*cell+.5);ctx.lineTo(cv.width,i*cell+.5);ctx.stroke();
+  }
+}
+function drawFood(now){
+  var cx=food.x*cell+cell/2,cy=food.y*cell+cell/2,r=cell*0.40;
+  var pulse=1+Math.sin(now/420)*0.05;
+  ctx.save();
+  ctx.fillStyle='rgba(0,0,0,.32)';
+  ctx.beginPath();ctx.ellipse(cx+2,cy+r*0.85,r*0.85,r*0.36,0,0,7);ctx.fill();
+  var gr=ctx.createRadialGradient(cx-r*0.35,cy-r*0.4,r*0.15,cx,cy,r*1.05);
+  gr.addColorStop(0,'#ff6a5c');gr.addColorStop(.45,'#d8352b');gr.addColorStop(1,'#8d1611');
+  ctx.fillStyle=gr;
+  ctx.beginPath();ctx.arc(cx,cy,r*pulse,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.2;ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  ctx.beginPath();ctx.ellipse(cx-r*0.34,cy-r*0.38,r*0.24,r*0.15,-0.7,0,7);ctx.fill();
+  ctx.strokeStyle='#5a3a1c';ctx.lineWidth=2.2;ctx.beginPath();
+  ctx.moveTo(cx+r*0.05,cy-r*0.92);ctx.quadraticCurveTo(cx+r*0.22,cy-r*1.35,cx+r*0.45,cy-r*1.25);ctx.stroke();
+  ctx.fillStyle='#3f7d3a';
+  ctx.beginPath();ctx.ellipse(cx+r*0.55,cy-r*1.2,r*0.30,r*0.16,-0.5,0,7);ctx.fill();
+  ctx.restore();
+}
+function segPos(i,t){
+  var s=snake[i],p=prev[i]||prev[prev.length-1]||s;
+  return {x:(p.x+(s.x-p.x)*t)*cell,y:(p.y+(s.y-p.y)*t)*cell};
+}
+function drawSnake(now,t){
+  var len=snake.length;
+  for(var i=len-1;i>=0;i--){
+    var p=segPos(i,t);
+    var cx=p.x+cell/2,cy=p.y+cell/2;
+    var k=i/Math.max(1,len-1);
+    var r=cell*(0.44-0.16*k);
+    var col=segColor(i,len);
+    /* shadow */
+    ctx.fillStyle='rgba(0,0,0,.30)';
+    ctx.beginPath();ctx.ellipse(cx+2,cy+r*0.62,r*0.92,r*0.42,0,0,7);ctx.fill();
+    /* body */
+    var g=ctx.createRadialGradient(cx-r*0.35,cy-r*0.4,r*0.12,cx,cy,r*1.12);
+    g.addColorStop(0,rgba(mix(col,[255,255,255],0.42),1));
+    g.addColorStop(.55,rgba(col,1));
+    g.addColorStop(1,rgba(mix(col,[8,20,34],0.45),1));
+    ctx.fillStyle=g;
+    ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+    ctx.strokeStyle=rgba(mix(col,[8,20,34],0.55),0.55);ctx.lineWidth=1;ctx.stroke();
+    /* scale highlight */
+    if(i>0){
+      ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.arc(cx,cy-r*0.12,r*0.58,Math.PI*1.12,Math.PI*1.88);ctx.stroke();
+    }
+  }
+  /* head details */
+  var hp=segPos(0,t),hx=hp.x+cell/2,hy=hp.y+cell/2,hr=cell*0.44;
+  var dx=dir.x,dy=dir.y;
+  /* tongue */
+  var flick=Math.sin(now/170);
+  if(flick>0.15){
+    ctx.strokeStyle='#C2453E';ctx.lineWidth=2.1;ctx.lineCap='round';
+    var bx=hx+dx*hr*0.85,by=hy+dy*hr*0.85;
+    var tx=hx+dx*hr*1.55,ty=hy+dy*hr*1.55;
+    ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(tx,ty);ctx.stroke();
+    var px=-dy,py=dx;
+    ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx+dx*hr*0.35+px*hr*0.3,ty+dy*hr*0.35+py*hr*0.3);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx+dx*hr*0.35-px*hr*0.3,ty+dy*hr*0.35-py*hr*0.3);ctx.stroke();
+  }
+  /* eyes */
+  var ex=-dy*hr*0.42,ey=dx*hr*0.42;
+  var fwd=hr*0.26;
+  [[hx+ex+dx*fwd,hy+ey+dy*fwd],[hx-ex+dx*fwd,hy-ey+dy*fwd]].forEach(function(e){
+    ctx.fillStyle='#FBF7EC';
+    ctx.beginPath();ctx.arc(e[0],e[1],hr*0.30,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(18,40,63,.5)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#12283F';
+    ctx.beginPath();ctx.arc(e[0]+dx*hr*0.10,e[1]+dy*hr*0.10,hr*0.15,0,7);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.85)';
+    ctx.beginPath();ctx.arc(e[0]+dx*hr*0.10-hr*0.05,e[1]+dy*hr*0.10-hr*0.05,hr*0.05,0,7);ctx.fill();
+  });
+  /* nose line */
+  ctx.strokeStyle='rgba(18,40,63,.35)';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.moveTo(hx+dx*hr*0.55-dy*hr*0.18,hy+dy*hr*0.55+dx*hr*0.18);
+  ctx.lineTo(hx+dx*hr*0.55+dy*hr*0.18,hy+dy*hr*0.55-dx*hr*0.18);ctx.stroke();
+}
+function draw(now){
+  var t=state==='run'?(acc/speed):(state==='over'?1:0);
+  if(t<0)t=0;if(t>1)t=1;
+  drawGrid();
+  drawFood(now||0);
+  drawSnake(now||0,t);
+}
+function loop(ts){
+  if(!last)last=ts;
+  var dt=Math.min(64,ts-last);last=ts;
+  if(state==='run'){
+    acc+=dt;
+    var guard=0;
+    while(acc>=speed&&state==='run'&&guard++<4){acc-=speed;step();}
+    if(acc<0)acc=0;
+  }
+  draw(ts);
+  requestAnimationFrame(loop);
+}
+/* ---------- input: swipe only ---------- */
+var sx=0,sy=0,sw=false;
+function startAt(x,y){sx=x;sy=y;sw=true;}
+function endAt(x,y){
+  if(!sw)return;sw=false;
+  var dx=x-sx,dy=y-sy;
   if(Math.abs(dx)<18&&Math.abs(dy)<18)return;
   if(Math.abs(dx)>Math.abs(dy))turn(dx>0?'r':'l');else turn(dy>0?'d':'u');
-},{passive:true});
-document.getElementById('again').addEventListener('click',reset);
+}
+board.addEventListener('touchstart',function(e){var t=e.touches[0];startAt(t.clientX,t.clientY);},{passive:true});
+board.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault();},{passive:false});
+board.addEventListener('touchend',function(e){var t=e.changedTouches[0];endAt(t.clientX,t.clientY);},{passive:true});
+board.addEventListener('mousedown',function(e){startAt(e.clientX,e.clientY);});
+board.addEventListener('mouseup',function(e){endAt(e.clientX,e.clientY);});
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowUp'||k==='w'||k==='W'){turn('u');e.preventDefault();}
+  else if(k==='ArrowDown'||k==='s'||k==='S'){turn('d');e.preventDefault();}
+  else if(k==='ArrowLeft'||k==='a'||k==='A'){turn('l');e.preventDefault();}
+  else if(k==='ArrowRight'||k==='d'||k==='D'){turn('r');e.preventDefault();}
+});
+againBtn.addEventListener('click',function(e){e.stopPropagation();reset();});
 reset();
+requestAnimationFrame(loop);
 })();
 </script>
 <div class="sharebar"><button type="button" class="btn sharebtn" id="shareBtn">مشاركة الصفحة</button></div><div class="shmodal" id="shModal" hidden><div class="shbox" role="dialog" aria-label="مشاركة"><div class="shh"><b>مشاركة الصفحة</b><button type="button" class="shx" id="shClose" aria-label="إغلاق">&#10005;</button></div><a class="shl" data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a><a class="shl" data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="shl" data-net="telegram" href="#" target="_blank" rel="noopener">تيليجرام</a><a class="shl" data-net="x" href="#" target="_blank" rel="noopener">X</a><button type="button" class="shl" id="shCopy">انسخ اللينك</button><div class="shnote" id="shNote" hidden>اتنسخ اللينك</div></div></div>

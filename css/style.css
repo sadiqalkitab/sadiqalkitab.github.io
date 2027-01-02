@@ -535,3 +535,9 @@ a.more{color:var(--navy)}
 .secmem{margin:30px 0 10px}
 .secmem .books{grid-template-columns:repeat(2,1fr)}
 @media(min-width:620px){.secmem .books{grid-template-columns:repeat(3,1fr)}}
+
+.gover.ready{pointer-events:none}
+
+.gttt button:disabled{opacity:1;cursor:default}
+.gttt button.o{color:#12283F}
+.gttt button.win{background:#FBF3D9;border-color:#C9A227;box-shadow:inset 0 0 0 3px rgba(201,162,39,.35)}
