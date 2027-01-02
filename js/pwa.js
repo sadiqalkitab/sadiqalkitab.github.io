@@ -73,20 +73,29 @@
     if (op) op.addEventListener('click', openInBrowser);
   }
   function install(){
-    if (deferred) { deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; hideBtn(); }); }
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; hideBar(); }); }
     else showModal();
   }
-  function hideBtn(){ if (btn) { btn.remove(); btn = null; } }
-  function showBtn(){
-    if (btn || document.documentElement.getAttribute('data-pwa-installed') === '1') return;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'pwa-btn';
-    btn.innerHTML = '<span aria-hidden="true">⤓</span> ثبّت التطبيق';
-    btn.addEventListener('click', install);
-    document.body.appendChild(btn);
+  function hideBar(){ if (btn) { btn.remove(); btn = null; } }
+  function dismissed(){
+    try { var t = parseInt(localStorage.getItem('pwa_dismiss') || '0', 10); return t && (Date.now() - t) < 7*24*3600*1000; } catch(e){ return false; }
+  }
+  function showBar(){
+    if (btn || dismissed() || document.documentElement.getAttribute('data-pwa-installed') === '1') return;
+    btn = document.createElement('div');
+    btn.className = 'pwa-bar';
+    btn.innerHTML = '<span class="pwa-ic" aria-hidden="true">⤓</span><span class="pwa-tx">ثبّت عبقرينو على شاشتك</span>' +
+      '<button type="button" class="pwa-go">تثبيت</button><button type="button" class="pwa-x" aria-label="إغلاق">✕</button>';
+    var host = document.querySelector('header.site');
+    if (host && host.parentNode) host.parentNode.insertBefore(btn, host.nextSibling);
+    else document.body.insertBefore(btn, document.body.firstChild);
+    btn.querySelector('.pwa-go').addEventListener('click', install);
+    btn.querySelector('.pwa-x').addEventListener('click', function(){
+      try { localStorage.setItem('pwa_dismiss', String(Date.now())); } catch(e){}
+      hideBar();
+    });
   }
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
-  window.addEventListener('appinstalled', function(){ document.documentElement.setAttribute('data-pwa-installed','1'); hideBtn(); closeModal(); });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBtn); else showBtn();
+  window.addEventListener('appinstalled', function(){ document.documentElement.setAttribute('data-pwa-installed','1'); hideBar(); closeModal(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBar); else showBar();
 })();
