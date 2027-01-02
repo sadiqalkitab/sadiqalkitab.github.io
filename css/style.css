@@ -439,3 +439,7 @@ a.more{color:var(--navy)}
 .libsearch input{flex:1 1 260px;padding:11px 14px;border-radius:12px;border:1px solid #dfe6ee;font-family:inherit;font-size:15px;background:#fff;color:var(--navy2)}
 .libsearch input:focus{outline:2px solid rgba(201,162,39,.55);outline-offset:1px}
 .lib-count{font-size:14px;color:#5f6b7a}
+/* library grid: flat covers so each title sits under its own cover */
+.books .cv.cvimg .bk3d img{transform:none;box-shadow:0 12px 22px -12px rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.12)}
+.books .cv.cvimg .bk3d::after{transform:none;opacity:.55}
+.books .cv.cvimg:hover .bk3d img{transform:translateY(-3px)}
