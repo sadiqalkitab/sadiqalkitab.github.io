@@ -67,7 +67,8 @@
 .chud .box{background:#12283F;color:#F3E8D2;border-radius:14px;padding:8px 14px;font-weight:800;font-size:15px;flex:1 1 90px;text-align:center}
 .chud .box b{color:#C9A227;display:block;font-size:19px}
 .cgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#0e1f30;padding:8px;border-radius:16px;touch-action:manipulation}
-.ccell{aspect-ratio:1;border:0;border-radius:10px;background:#FBF7EC;font-size:min(6vw,30px);line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,background .12s;padding:0}
+.ccell{aspect-ratio:1;border:0;border-radius:10px;background:#FBF7EC;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s,background .12s;padding:0}
+.cpiece{display:block;width:78%;height:78%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.25)}
 .ccell.sel{background:#C9A227;transform:scale(.92)}
 .ccell.pop{animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(1.18)}to{transform:scale(1)}}
@@ -91,7 +92,8 @@
 <script>
 (function(){
 "use strict";
-var N=8,TYPES=['🍬','🍭','🍫','🍩','🧁','🍪'],KEY='abq_candy_best';
+var N=8,KEY='abq_candy_best';
+var TYPES=[{n:'حلوى ذهبية',c:'#C9A227',r:'50%'},{n:'حلوى حمراء',c:'#8e2b3a',r:'18%'},{n:'حلوى خضراء',c:'#2b7a52',r:'6px'},{n:'حلوى زرقاء',c:'#3a5fa0',r:'50% 50% 12px 12px'},{n:'حلوى برتقالية',c:'#a05f2b',r:'12px 50% 12px 50%'},{n:'حلوى بنفسجية',c:'#6b3fa0',r:'50% 12% 50% 12%'}];
 var grid=[],score=0,moves=20,target=600,level=1,sel=-1,busy=false,best=+(localStorage.getItem(KEY)||0);
 var G=document.getElementById('cGrid'),msg=document.getElementById('cMsg');
 var elScore=document.getElementById('cScore'),elMoves=document.getElementById('cMoves'),elLevel=document.getElementById('cLevel'),elBest=document.getElementById('cBest');
@@ -121,10 +123,13 @@ function paint(){
   var cells=G.children;
   for(var i=0;i<N*N;i++){
     var t=grid[Math.floor(i/N)][i%N];
-    var c=cells[i];
-    if(c.textContent!==TYPES[t])c.textContent=TYPES[t];
+    var c=cells[i],T=TYPES[t];
+    if(c.dataset.t!==String(t)){
+      c.dataset.t=t;
+      c.innerHTML='<i class="cpiece" style="background:'+T.c+';border-radius:'+T.r+'"></i>';
+    }
     c.classList.toggle('sel',i===sel);
-    c.setAttribute('aria-label','حلوى '+TYPES[t]);
+    c.setAttribute('aria-label',T.n);
   }
   elScore.textContent=score;elMoves.textContent=moves;elLevel.textContent=level;elBest.textContent=best;
 }
