@@ -307,3 +307,20 @@ body.night footer.site{color:#9a9aa8}
 .noph span{font-family:'Amiri',serif;font-size:16px;color:#5b5347}
 .noph small{font-size:11.5px}
 .pcard .noph{max-width:170px;width:100%}
+/* 3D book mockup for printed covers */
+.bk3d{display:block;position:relative;perspective:1000px;max-width:230px;margin:0 auto;aspect-ratio:1/1.414}
+.bk3d img{width:100%;height:100%;object-fit:contain;display:block;border-radius:2px 7px 7px 2px;
+  transform:rotateY(-15deg) rotateZ(-1.2deg);transform-origin:left center;
+  box-shadow:0 20px 28px -14px rgba(0,0,0,.5),0 6px 10px rgba(0,0,0,.18);
+  transition:transform .38s ease,box-shadow .38s ease}
+.bk3d::after{content:"";position:absolute;top:0;bottom:0;left:0;width:10px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.16) 55%,rgba(0,0,0,.12));
+  transform:rotateY(-15deg);transform-origin:left center;border-radius:2px 0 0 2px;transition:transform .38s ease}
+.bk3d:hover img,.bk3d:hover::after{transform:rotateY(0) rotateZ(0)}
+.pcard .bk3d,.pcv .bk3d{max-width:170px}
+.cv-lg .bk3d{max-width:300px}
+.fcv .bk3d{max-width:210px}
+@media(max-width:640px){
+  .bk3d img,.bk3d::after{transform:rotateY(-7deg)}
+  .cv-lg .bk3d{max-width:240px}
+}
