@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سيف المعرفة | ألعاب عبقرينو</title>
+<meta name="description" content="سيف المعرفة: لعبة أسئلة عربية بـ٨ أقسام و٥ مراحل، كل سؤال ٢٠ ثانية وشرح قصير بعد كل إجابة، ومساعدات ونقاط ونجوم محفوظة في المتصفح.">
+<link rel="canonical" href="https://sadiqalkitab.github.io/games/quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سيف المعرفة | ألعاب عبقرينو">
+<meta property="og:description" content="سيف المعرفة: لعبة أسئلة عربية بـ٨ أقسام و٥ مراحل، كل سؤال ٢٠ ثانية وشرح قصير بعد كل إجابة، ومساعدات ونقاط ونجوم محفوظة في المتصفح.">
+<meta property="og:url" content="https://sadiqalkitab.github.io/games/quiz.html">
+<meta name="theme-color" content="#12283F">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عبقرينو">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og.png">
+<link rel="stylesheet" href="../css/style.css?v=9">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og/quiz.png"><meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og/quiz.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8198645939493308" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <button class="burger" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 88 88" width="40" height="40"><circle cx="44" cy="44" r="38" fill="none" stroke="currentColor" stroke-width="5"/><text x="44" y="62" text-anchor="middle" font-family="Amiri, serif" font-size="46" font-weight="700" fill="currentColor">ع</text></svg></span>
+    <div class="brand">عبقرينو<small>مكتبة وخدمات الكاتب العربي</small></div>
+    <button class="loginbtn" id="loginBtn">تسجيل الدخول</button>
+  </div>
+  <nav class="main"><a href="../index.html">الرئيسية</a><a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../library.html">المكتبة</a><a href="../section-memoirs.html">المذكرات</a><a href="../authors.html">المؤلفون</a><a href="../publish.html">نشر الأعمال</a><a href="../workshop.html">الورشة</a><a href="../articles.html">مقالات</a><a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html" class="on">ألعاب</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a></nav>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="قائمة الموقع">
+  <div class="dr-h"><b>القائمة</b><button class="dr-x" id="drawerClose" aria-label="إغلاق">&#10005;</button></div>
+  <a href="../index.html">الرئيسية</a>
+  <a href="../library.html">المكتبة</a>
+  <a class="dr-sub" href="../library.html?cat=روايات عالمية">روايات عالمية</a>
+  <a class="dr-sub" href="../library.html?cat=كتب أطفال">كتب أطفال</a>
+  <a class="dr-sub" href="../section-memoirs.html">المذكرات والسير الذاتية</a>
+  <a href="../authors.html">المؤلفون</a>
+  <a href="../publish.html">نشر الأعمال</a>
+  <a href="../workshop.html">الورشة</a>
+  <a href="../articles.html">المقالات</a>
+  <a href="../services.html">الخدمات</a>
+  <a href="../competitions.html">مسابقات أدبية</a>
+  <a href="../puzzles.html">ألغاز</a>
+  <a href="../games.html">ألعاب</a>
+  <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a>
+  <a href="../writers.html">أدباء زمان</a>
+  <a href="../about.html">من نحن</a>
+  <a href="../contact.html">تواصل معنا</a>
+  <div class="dr-sep"></div>
+  <a class="dr-sub" href="../privacy.html">الخصوصية</a>
+  <a class="dr-sub" href="../terms.html">الشروط</a>
+  <a class="dr-sub" href="../copyright.html">حقوق الملكية</a>
+</aside>
+<main><div class="wrap">
+<div class="gwrap">
+<div class="ghead"><a class="gback" href="../games.html">كل الألعاب</a>
+<div class="gscores"><div class="gscore">نقاطك <b id="pts">0</b></div><div class="gscore">أعلى نتيجة <b id="best">0</b></div></div></div>
+
+<div id="scStart">
+  <div class="qintro">
+    <h2>سيف المعرفة</h2>
+    <p>٥ مراحل × ١٠ أسئلة، كل سؤال ٢٠ ثانية و٤ اختيارات، وبعد كل إجابة شرح قصير. معاك في كل مرحلة ٣ مساعدات: حذف إجابتين، تخطي سؤال، ووقت إضافي — كل واحدة مرة واحدة.</p>
+    <div class="qstars" id="starRow" aria-label="نجوم المراحل"></div>
+    <button class="gbtn" id="btnStart" type="button">ابدأ اللعب</button>
+  </div>
+</div>
+
+<div id="scPlay" hidden>
+  <div class="qtop"><span id="qStageLabel"></span><span id="qProg"></span></div>
+  <div class="qbar"><i id="qBar"></i></div>
+  <div class="qcard"><p class="qcat" id="qCat"></p><h3 id="qText"></h3></div>
+  <div class="qopts" id="qOpts"></div>
+  <div class="qhelps">
+    <button type="button" data-h="fifty">حذف إجابتين</button>
+    <button type="button" data-h="skip">تخطي سؤال</button>
+    <button type="button" data-h="time">+١٠ ثواني</button>
+  </div>
+  <div class="qfb" id="qFb" hidden><p class="qfbT" id="qFbT"></p><p class="qfbE" id="qFbE"></p><button class="gbtn" id="btnNext" type="button">التالي</button></div>
+</div>
+
+<div id="scEnd" hidden>
+  <h2 id="endT"></h2>
+  <div class="qstars" id="endStars"></div>
+  <p class="qend" id="endP"></p>
+  <div class="qrow"><button class="gbtn" id="btnNextStage" type="button">المرحلة التالية</button>
+  <button class="gbtn ghost" id="btnRetry" type="button">أعد المرحلة</button>
+  <button class="gbtn ghost" id="btnHome" type="button">من الأول</button></div>
+</div>
+</div>
+<script>
+var QUIZ={"categories": [{"key": "culture", "t": "ثقافة عامة"}, {"key": "history", "t": "تاريخ وحضارات"}, {"key": "science", "t": "علوم"}, {"key": "geo", "t": "جغرافيا"}, {"key": "lit", "t": "أدب عربي"}, {"key": "art", "t": "فن وسينما"}, {"key": "sport", "t": "رياضة"}, {"key": "religion", "t": "دين"}], "questions": [{"id": "c1", "cat": "culture", "d": 1, "q": "كم عدد أيام السنة الكبيسة؟", "o": ["٣٦٥ يومًا", "٣٦٦ يومًا", "٣٦٤ يومًا", "٣٦٧ يومًا"], "a": 1, "e": "السنة الكبيسة ٣٦٦ يومًا، وبيزيد يوم فبراير لـ٢٩ يوم، وبيحصل كل ٤ سنين تقريبًا.", "src": "تقويم ميلادي — الموسوعة البريطانية"}, {"id": "c2", "cat": "culture", "d": 1, "q": "ما أكبر قارات العالم مساحةً؟", "o": ["أفريقيا", "أمريكا الشمالية", "آسيا", "أوروبا"], "a": 2, "e": "آسيا أكبر القارات مساحةً وعددًا للسكان، ومساحتها حوالي ٤٤ مليون كم².", "src": "الموسوعة البريطانية — Asia"}, {"id": "c3", "cat": "culture", "d": 1, "q": "كم عدد حروف الأبجدية العربية؟", "o": ["٢٦ حرفًا", "٢٨ حرفًا", "٢٩ حرفًا", "٣٠ حرفًا"], "a": 1, "e": "الأبجدية العربية ٢٨ حرفًا من الألف للياء.", "src": "المعجم الوسيط — مجمع اللغة العربية"}, {"id": "c4", "cat": "culture", "d": 1, "q": "أي حيوان يُلقَّب بـ«سفينة الصحراء»؟", "o": ["الحصان", "الجمل", "الحمار الوحشي", "الغزال"], "a": 1, "e": "الجمل بيتحمل العطش والحرارة ويقطع مسافات طويلة في الصحراء، فاتلقب بسفينة الصحراء.", "src": "موسوعة الحيوانات — Britannica"}, {"id": "c5", "cat": "culture", "d": 2, "q": "ما أكبر دولة عربية من حيث المساحة؟", "o": ["السعودية", "الجزائر", "السودان", "ليبيا"], "a": 1, "e": "الجزائر أكبر دولة أفريقية وعربية مساحةً، بحوالي ٢.٤ مليون كم².", "src": "تقسيمات الأمم المتحدة الجغرافية"}, {"id": "c6", "cat": "culture", "d": 2, "q": "ما اسم أعلى وسام مصري مدني؟", "o": ["وسام النيل", "قلادة النيل العظمى", "وسام الجمهورية", "وسام الاستحقاق"], "a": 1, "e": "قلادة النيل العظمى هي أرفع وسام مصري، وبتتمنح لرؤساء الدول والشخصيات الكبيرة.", "src": "موقع رئاسة الجمهورية — الأوسمة"}, {"id": "h1", "cat": "history", "d": 1, "q": "في أي سنة سقطت القسطنطينية على يد العثمانيين؟", "o": ["١٢٥٨م", "١٤٥٣م", "١٤٩٢م", "١٥١٧م"], "a": 1, "e": "السلطان محمد الفاتح فتح القسطنطينية سنة ١٤٥٣م، وبكده انتهت الإمبراطورية البيزنطية.", "src": "الموسوعة البريطانية — Fall of Constantinople"}, {"id": "h2", "cat": "history", "d": 1, "q": "مين أول رئيس لجمهورية مصر بعد ثورة ١٩٥٢؟", "o": ["جمال عبد الناصر", "محمد نجيب", "أنور السادات", "محمد أنور"], "a": 1, "e": "اللواء محمد نجيب كان أول رئيس لمصر بعد إلغاء الملكية سنة ١٩٥٣، وجمال عبد الناصر جاء بعده.", "src": "أرشيف رئاسة الجمهورية"}, {"id": "h3", "cat": "history", "d": 1, "q": "في أي مدينة توجد أهرامات الجيزة الثلاثة الشهيرة؟", "o": ["سقارة", "الجيزة", "الأقصر", "أسوان"], "a": 1, "e": "أهرامات خوفو وخفرع ومنقرع في هضبة الجيزة غرب القاهرة، وهرم خوفو هو الوحيد الباقي من عجائب الدنيا السبع القديمة.", "src": "المجلس الأعلى للآثار"}, {"id": "h4", "cat": "history", "d": 2, "q": "في أي سنة وقعت معركة حطين؟", "o": ["١١٨٧م", "١١٩٢م", "١٢٠٤م", "١١٧٦م"], "a": 0, "e": "معركة حطين سنة ١١٨٧م انتصر فيها صلاح الدين على الصليبيين واستعاد القدس بعدها.", "src": "الموسوعة البريطانية — Battle of Hattin"}, {"id": "h5", "cat": "history", "d": 2, "q": "مين قاد المسلمين في معركة عين جالوت؟", "o": ["صلاح الدين", "سيف الدين قطز", "بيبرس", "نور الدين محمود"], "a": 1, "e": "السلطان سيف الدين قطز قاد الجيش المملوكي في عين جالوت ١٢٦٠م، وكان بيبرس من قواده.", "src": "الموسوعة البريطانية — Battle of Ain Jalut"}, {"id": "h6", "cat": "history", "d": 2, "q": "أي حضارة قديمة بنت مدينة بابل؟", "o": ["الحضارة المصرية", "حضارة بلاد الرافدين", "الحضارة الإغريقية", "الحضارة الرومانية"], "a": 1, "e": "بابل مدينة في بلاد الرافدين (العراق الحالي)، وازدهرت في عهد حمورابي ثم الدولة البابلية الحديثة.", "src": "الموسوعة البريطانية — Babylon"}, {"id": "s1", "cat": "science", "d": 1, "q": "ما الرمز الكيميائي للذهب؟", "o": ["Ag", "Au", "Fe", "Cu"], "a": 1, "e": "Au اختصار الكلمة اللاتينية Aurum، أما Ag فهي للفضة.", "src": "IUPAC — الجدول الدوري"}, {"id": "s2", "cat": "science", "d": 1, "q": "أي كوكب هو الأقرب للشمس؟", "o": ["الزهرة", "عطارد", "المريخ", "الأرض"], "a": 1, "e": "عطارد هو أقرب كوكب للشمس وأصغر كواكب المجموعة الشمسية.", "src": "NASA — Mercury"}, {"id": "s3", "cat": "science", "d": 1, "q": "أي غاز تحتاجه النباتات من الهواء في عملية البناء الضوئي؟", "o": ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيدروجين"], "a": 2, "e": "النبات بياخد ثاني أكسيد الكربون ويطلع أكسجين في عملية البناء الضوئي.", "src": "الموسوعة البريطانية — Photosynthesis"}, {"id": "s4", "cat": "science", "d": 2, "q": "ما وحدة قياس القوة في النظام الدولي؟", "o": ["الجول", "النيوتن", "الواط", "الباسكال"], "a": 1, "e": "النيوتن وحدة القوة، والجول للطاقة، والواط للقدرة، والباسكال للضغط.", "src": "النظام الدولي للوحدات SI"}, {"id": "s5", "cat": "science", "d": 2, "q": "كم عدد أسنان الإنسان البالغ في الحالة الطبيعية؟", "o": ["٢٨ سنًّا", "٣٠ سنًّا", "٣٢ سنًّا", "٣٦ سنًّا"], "a": 2, "e": "الإنسان البالغ عنده ٣٢ سنًّا، منها ٤ ضروس عقل بتظهر في مرحلة متأخرة.", "src": "مراجع طب الأسنان — Anatomy of teeth"}, {"id": "s6", "cat": "science", "d": 3, "q": "ما العنصر الكيميائي الأكثر وفرة في الغلاف الجوي للأرض؟", "o": ["الأكسجين", "النيتروجين", "الأرجون", "ثاني أكسيد الكربون"], "a": 1, "e": "النيتروجين حوالي ٧٨٪ من الغلاف الجوي، والأكسجين حوالي ٢١٪.", "src": "NASA — Earth's atmosphere"}, {"id": "g1", "cat": "geo", "d": 1, "q": "ما عاصمة اليابان؟", "o": ["أوساكا", "طوكيو", "كيوتو", "سابورو"], "a": 1, "e": "طوكيو عاصمة اليابان وأكبر مدنها، وكان اسمها إيدو قبل ١٨٦٨.", "src": "الموسوعة البريطانية — Tokyo"}, {"id": "g2", "cat": "geo", "d": 1, "q": "ما أطول نهر في أفريقيا؟", "o": ["الكونغو", "النيجر", "النيل", "الزمبيزي"], "a": 2, "e": "النيل أطول أنهار أفريقيا وبيعدي بـ١١ دولة قبل ما يصب في البحر المتوسط.", "src": "الموسوعة البريطانية — Nile"}, {"id": "g3", "cat": "geo", "d": 1, "q": "أي بحر يفصل مصر عن السعودية؟", "o": ["البحر المتوسط", "البحر الأحمر", "بحر العرب", "الخليج العربي"], "a": 1, "e": "البحر الأحمر بين مصر والسعودية، وفيه خليج السويس والعقبة.", "src": "أطلس العالم — البحر الأحمر"}, {"id": "g4", "cat": "geo", "d": 1, "q": "ما أعلى قمة جبلية في العالم؟", "o": ["كِلمنجارو", "إيفرست", "كي٢", "مونت بلان"], "a": 1, "e": "قمة إيفرست في سلسلة الهيمالايا، وارتفاعها حوالي ٨٨٤٩ متر.", "src": "هيئة المسح الوطنية النيبالية والصينية ٢٠٢٠"}, {"id": "g5", "cat": "geo", "d": 2, "q": "ما أكبر صحراء حارة في العالم؟", "o": ["صحراء الربع الخالي", "الصحراء الكبرى", "صحراء جوبي", "صحراء كالاهاري"], "a": 1, "e": "الصحراء الكبرى في شمال أفريقيا أكبر صحراء حارة، ومساحتها قريبة من مساحة أمريكا كلها تقريبًا.", "src": "الموسوعة البريطانية — Sahara"}, {"id": "g6", "cat": "geo", "d": 2, "q": "في أي قارة تقع دولة المغرب؟", "o": ["آسيا", "أفريقيا", "أوروبا", "أمريكا الجنوبية"], "a": 1, "e": "المغرب في شمال غرب أفريقيا، وبيطل على البحر المتوسط والمحيط الأطلسي.", "src": "أطلس العالم — المغرب"}, {"id": "l1", "cat": "lit", "d": 1, "q": "مين مؤلف رواية «الحرافيش»؟", "o": ["يوسف إدريس", "نجيب محفوظ", "توفيق الحكيم", "إحسان عبد القدوس"], "a": 1, "e": "«الحرافيش» لنجيب محفوظ، صدرت ١٩٧٧، وهي من أعماله الأخيرة الكبيرة.", "src": "دار الشروق — أعمال نجيب محفوظ"}, {"id": "l2", "cat": "lit", "d": 1, "q": "مين صاحب البيت الشهير «على قدر أهل العزم تأتي العزائم»؟", "o": ["المتنبي", "أبو نواس", "البحتري", "أحمد شوقي"], "a": 0, "e": "البيت للمتنبي في قصيدته في مدح سيف الدولة الحمداني.", "src": "ديوان المتنبي"}, {"id": "l3", "cat": "lit", "d": 2, "q": "مين مؤلف «رسالة الغفران»؟", "o": ["الجاحظ", "أبو العلاء المعري", "ابن المقفع", "بديع الزمان الهمذاني"], "a": 1, "e": "«رسالة الغفران» لأبي العلاء المعري، وهي رحلة تخييلية في الجنة والنار.", "src": "الموسوعة العربية — أبو العلاء المعري"}, {"id": "l4", "cat": "lit", "d": 1, "q": "مين صاحب «المقدمة» المشهورة في علم العمران؟", "o": ["ابن بطوطة", "ابن خلدون", "المسعودي", "الطبري"], "a": 1, "e": "ابن خلدون كتب «المقدمة» كمقدمة لكتابه «العبر»، وبيُعتبر من مؤسسي علم الاجتماع.", "src": "الموسوعة البريطانية — Ibn Khaldun"}, {"id": "l5", "cat": "lit", "d": 2, "q": "مين مؤلفة رواية «ذاكرة الجسد»؟", "o": ["أحلام مستغانمي", "غادة السمان", "رضوى عاشور", "حنان الشيخ"], "a": 0, "e": "«ذاكرة الجسد» لأحلام مستغانمي، صدرت ١٩٩٣، وهي من أشهر الروايات العربية الحديثة.", "src": "دار الآداب — أحلام مستغانمي"}, {"id": "l6", "cat": "lit", "d": 2, "q": "ديوان «الشوقيات» لمين؟", "o": ["حافظ إبراهيم", "أحمد شوقي", "إسماعيل صبري", "خليل مطران"], "a": 1, "e": "«الشوقيات» ديوان أمير الشعراء أحمد شوقي، صدر في أربعة أجزاء.", "src": "الموسوعة العربية — أحمد شوقي"}, {"id": "a1", "cat": "art", "d": 1, "q": "مين مخرج فيلم «الرسالة»؟", "o": ["يوسف شاهين", "مصطفى العقاد", "صلاح أبو سيف", "محمد خان"], "a": 1, "e": "مصطفى العقاد أخرج «الرسالة» ١٩٧٦ بنسختين عربية وإنجليزية.", "src": "أرشيف السينما العربية"}, {"id": "a2", "cat": "art", "d": 1, "q": "ما اسم أشهر جوائز السينما الأمريكية؟", "o": ["البافتا", "الأوسكار", "السعفة الذهبية", "الغولدن غلوب"], "a": 1, "e": "الأوسكار هي جوايز أكاديمية فنون وعلوم الصور المتحركة، وبتتوزع سنويًا في لوس أنجلوس.", "src": "موقع أكاديمية الأوسكار"}, {"id": "a3", "cat": "art", "d": 1, "q": "مين المطرب الملقب بـ«العندليب الأسمر»؟", "o": ["محمد عبد الوهاب", "عبد الحليم حافظ", "فريد الأطرش", "محمد فوزي"], "a": 1, "e": "عبد الحليم حافظ اتلقب بالعندليب الأسمر، وكان من أشهر مطربي مصر في الخمسينيات والستينيات.", "src": "الموسوعة العربية — عبد الحليم حافظ"}, {"id": "a4", "cat": "art", "d": 1, "q": "مين المطربة الملقبة بـ«كوكب الشرق»؟", "o": ["أم كلثوم", "أسمهان", "نجاة الصغيرة", "فايزة أحمد"], "a": 0, "e": "أم كلثوم اتلقت بكوكب الشرق، ومشوارها الفني امتد لأكتر من خمسين سنة.", "src": "الموسوعة العربية — أم كلثوم"}, {"id": "a5", "cat": "art", "d": 2, "q": "أي آلة موسيقية عربية وترية تُعزف بالريشة؟", "o": ["الناي", "العود", "الطبلة", "القانون"], "a": 1, "e": "العود آلة وترية بتتضرب بالريشة، أما القانون فبيتعزف بمضراب، والناي آلة نفخ.", "src": "موسوعة الموسيقى العربية"}, {"id": "a6", "cat": "art", "d": 2, "q": "فيلم «باب الحديد» ١٩٥٨ بطولة مين؟", "o": ["فريد شوقي وهند رستم", "عمر الشريف وسعاد حسني", "رشدي أباظة وماجدة", "أحمد مظهر وشادية"], "a": 0, "e": "«باب الحديد» ليوسف شاهين بطولة فريد شوقي وهند رستم وحسن البارودي.", "src": "أرشيف السينما المصرية"}, {"id": "sp1", "cat": "sport", "d": 1, "q": "كم عدد لاعبي فريق كرة القدم داخل الملعب؟", "o": ["١٠ لاعبين", "١١ لاعبًا", "١٢ لاعبًا", "٩ لاعبين"], "a": 1, "e": "كل فريق ١١ لاعبًا منهم حارس مرمى، والفريق بيتكون من ١١ أساسي وبدلاء.", "src": "قانون اللعبة — الاتحاد الدولي لكرة القدم"}, {"id": "sp2", "cat": "sport", "d": 1, "q": "كل كام سنة تُقام الألعاب الأولمبية الصيفية؟", "o": ["كل سنتين", "كل ٣ سنين", "كل ٤ سنين", "كل ٥ سنين"], "a": 2, "e": "الأولمبياد الصيفية كل ٤ سنين، وبتتناوب مع الأولمبياد الشتوية بفارق سنتين.", "src": "اللجنة الأولمبية الدولية"}, {"id": "sp3", "cat": "sport", "d": 1, "q": "أي منتخب فاز بكأس العالم ٢٠٢٢؟", "o": ["فرنسا", "الأرجنتين", "البرازيل", "كرواتيا"], "a": 1, "e": "الأرجنتين كسبت فرنسا في النهائي بركلات الترجيح بعد تعادل ٣-٣ في قطر ٢٠٢٢.", "src": "الاتحاد الدولي لكرة القدم FIFA"}, {"id": "sp4", "cat": "sport", "d": 1, "q": "كام دقيقة شوط مباراة كرة القدم؟", "o": ["٣٠ دقيقة", "٤٠ دقيقة", "٤٥ دقيقة", "٥٠ دقيقة"], "a": 2, "e": "الشوط ٤٥ دقيقة، والمباراة شوطين، وبيضاف وقت بدل ضائع في كل شوط.", "src": "قانون اللعبة — FIFA"}, {"id": "sp5", "cat": "sport", "d": 2, "q": "مين فاز بكأس أمم أفريقيا ٢٠١٩؟", "o": ["السنغال", "الجزائر", "مصر", "نيجيريا"], "a": 1, "e": "الجزائر فازت بكأس أمم أفريقيا ٢٠١٩ في مصر، وغلبت السنغال ١-٠ في النهائي.", "src": "الاتحاد الأفريقي لكرة القدم CAF"}, {"id": "sp6", "cat": "sport", "d": 2, "q": "كم عدد أشواط مباراة كرة السلة في الدوري الأمريكي NBA؟", "o": ["شوطين", "٣ أشواط", "٤ أشواط", "٥ أشواط"], "a": 2, "e": "مباراة NBA ٤ أرباع، كل ربع ١٢ دقيقة.", "src": "الرابطة الوطنية لكرة السلة NBA"}, {"id": "r1", "cat": "religion", "d": 1, "q": "كم عدد أركان الإسلام؟", "o": ["٣ أركان", "٤ أركان", "٥ أركان", "٦ أركان"], "a": 2, "e": "أركان الإسلام خمسة: الشهادتان والصلاة والزكاة والصوم والحج.", "src": "صحيح البخاري — كتاب الإيمان"}, {"id": "r2", "cat": "religion", "d": 1, "q": "كم عدد سور القرآن الكريم؟", "o": ["١٠٠ سورة", "١١٤ سورة", "١٢٠ سورة", "٩٩ سورة"], "a": 1, "e": "القرآن ١١٤ سورة، أولها الفاتحة وآخرها الناس.", "src": "المصحف الشريف — فهرس السور"}, {"id": "r3", "cat": "religion", "d": 1, "q": "في أي شهر هجري فُرض صيام رمضان؟", "o": ["شعبان", "رمضان", "رجب", "ذو الحجة"], "a": 1, "e": "صيام رمضان فُرض في السنة الثانية للهجرة، ورمضان هو الشهر التاسع في التقويم الهجري.", "src": "سورة البقرة — آية الصيام"}, {"id": "r4", "cat": "religion", "d": 2, "q": "ما أول مسجد بُني في الإسلام؟", "o": ["المسجد النبوي", "مسجد قباء", "المسجد الحرام", "مسجد القبلتين"], "a": 1, "e": "مسجد قباء أول مسجد أُسس في الإسلام، بناه النبي ﷺ لما وصل المدينة مهاجرًا.", "src": "السيرة النبوية — ابن هشام"}, {"id": "r5", "cat": "religion", "d": 2, "q": "كم عدد أركان الإيمان؟", "o": ["٤ أركان", "٥ أركان", "٦ أركان", "٧ أركان"], "a": 2, "e": "أركان الإيمان ستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.", "src": "صحيح مسلم — كتاب الإيمان"}, {"id": "r6", "cat": "religion", "d": 2, "q": "ما الكتاب الذي أُنزل على موسى عليه السلام؟", "o": ["الإنجيل", "التوراة", "الزبور", "الصحف"], "a": 1, "e": "التوراة أُنزلت على موسى، والإنجيل على عيسى، والزبور على داود عليهم السلام.", "src": "سورة المائدة — القرآن الكريم"}]};
+(function(){
+var STAGES=5,PER=10,SECS=20;
+var CAT={};
+QUIZ.categories.forEach(function(c){CAT[c.key]=c.t;});
+var BANK=QUIZ.questions.slice();
+
+var el=function(id){return document.getElementById(id);};
+var scStart=el('scStart'),scPlay=el('scPlay'),scEnd=el('scEnd');
+var ptsEl=el('pts'),bestEl=el('best');
+var KEYBEST='abq_quiz_best',KEYSTARS='abq_quiz_stars';
+var best=+(localStorage.getItem(KEYBEST)||0);bestEl.textContent=best;
+var stars=[];try{stars=JSON.parse(localStorage.getItem(KEYSTARS)||'[]')}catch(e){stars=[]}
+for(var i=0;i<STAGES;i++)if(typeof stars[i]!=='number')stars[i]=0;
+
+var pool=[],stage=1,idx=0,runPts=0,streak=0,correctCount=0;
+var helps={fifty:0,skip:0,time:0};
+var cur=null,order=[],correctIdx=-1,answered=false;
+var timer=null,left=SECS,locked=false;
+
+function saveStars(){localStorage.setItem(KEYSTARS,JSON.stringify(stars));}
+function drawStarRow(){
+  var s='';
+  for(var i=0;i<STAGES;i++){
+    var n=stars[i]||0;
+    s+='<span class="qstage'+(n?' got':'')+'"><b>مرحلة '+(i+1)+'</b><em>'+('★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n))+'</em></span>';
+  }
+  el('starRow').innerHTML=s;
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function buildPool(){
+  var unused=BANK.slice(),out=[];
+  for(var st=1;st<=STAGES;st++){
+    var cand=unused.filter(function(q){return q.d<=st;});
+    if(cand.length<PER)cand=unused.slice();
+    shuffle(cand);
+    var pick=cand.slice(0,PER);
+    pick.forEach(function(q){unused.splice(unused.indexOf(q),1);});
+    out.push(pick);
+  }
+  return out;
+}
+function startRun(){
+  pool=buildPool();
+  runPts=0;ptsEl.textContent='0';
+  startStage(1);
+}
+function startStage(n){
+  stage=n;idx=0;correctCount=0;streak=0;
+  helps={fifty:1,skip:1,time:1};
+  Array.prototype.forEach.call(document.querySelectorAll('.qhelps button'),function(b){b.disabled=false;b.classList.remove('used');});
+  scStart.hidden=true;scEnd.hidden=true;scPlay.hidden=false;
+  nextQuestion();
+}
+function nextQuestion(){
+  answered=false;locked=false;
+  cur=pool[stage-1][idx];
+  el('qStageLabel').textContent='المرحلة '+stage+' من '+STAGES;
+  el('qProg').textContent='سؤال '+(idx+1)+' من '+PER;
+  el('qCat').textContent=CAT[cur.cat]||'';
+  el('qText').textContent=cur.q;
+  order=cur.o.map(function(_,i){return i;});
+  shuffle(order);
+  correctIdx=order.indexOf(cur.a);
+  var box=el('qOpts');box.innerHTML='';
+  order.forEach(function(oi,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='qopt';b.textContent=cur.o[oi];
+    b.addEventListener('click',function(){answer(i);});
+    box.appendChild(b);
+  });
+  el('qFb').hidden=true;
+  startTimer(SECS);
+}
+function startTimer(secs){
+  clearInterval(timer);
+  left=secs;
+  el('qBar').style.width='100%';
+  timer=setInterval(function(){
+    left-=0.1;
+    if(left<=0){left=0;clearInterval(timer);el('qBar').style.width='0%';timeout();return;}
+    el('qBar').style.width=(left/secs*100)+'%';
+  },100);
+}
+function markOptions(chosen){
+  var btns=el('qOpts').children;
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled=true;
+    if(i===correctIdx)btns[i].classList.add('ok');
+    else if(i===chosen)btns[i].classList.add('no');
+  }
+}
+function answer(i){
+  if(answered||locked)return;
+  answered=true;clearInterval(timer);
+  markOptions(i);
+  var ok=(i===correctIdx);
+  var gained=0;
+  if(ok){
+    correctCount++;streak++;
+    var timeBonus=Math.round(left/4);
+    gained=10+Math.min(5,timeBonus)+Math.min(10,streak*2);
+    runPts+=gained;ptsEl.textContent=runPts;
+    el('qFbT').textContent='صح ✔  +'+gained+' نقطة'+(streak>1?('  ·  '+streak+' صح على التوالي'):'');
+  }else{
+    streak=0;
+    el('qFbT').textContent='غلط ✘  الصح: '+cur.o[cur.a];
+  }
+  el('qFbE').textContent=cur.e||'';
+  el('qFb').hidden=false;
+  el('btnNext').textContent=(idx+1>=PER?'خلّصنا المرحلة':'السؤال اللي بعده');
+}
+function timeout(){
+  if(answered)return;
+  answered=true;streak=0;
+  markOptions(-1);
+  el('qFbT').textContent='الوقت خلص ⌛  الصح: '+cur.o[cur.a];
+  el('qFbE').textContent=cur.e||'';
+  el('qFb').hidden=false;
+  el('btnNext').textContent=(idx+1>=PER?'خلّصنا المرحلة':'السؤال اللي بعده');
+}
+function next(){
+  if(!answered)return;
+  idx++;
+  if(idx>=PER)return endStage();
+  nextQuestion();
+}
+function endStage(){
+  clearInterval(timer);
+  scPlay.hidden=true;scEnd.hidden=false;
+  var st=correctCount>=9?3:(correctCount>=7?2:(correctCount>=5?1:0));
+  if(st>(stars[stage-1]||0)){stars[stage-1]=st;saveStars();}
+  if(runPts>best){best=runPts;localStorage.setItem(KEYBEST,best);bestEl.textContent=best;}
+  el('endT').textContent='خلصت المرحلة '+stage;
+  el('endStars').innerHTML='<span class="qbig">'+('★★★'.slice(0,st)+'☆☆☆'.slice(0,3-st))+'</span>';
+  el('endP').textContent='جاوبت صح '+correctCount+' من '+PER+' · مجموع نقاطك '+runPts+' · أعلى نتيجة '+best;
+  el('btnNextStage').hidden=(stage>=STAGES);
+  el('btnRetry').hidden=false;
+}
+el('btnStart').addEventListener('click',startRun);
+el('btnNext').addEventListener('click',next);
+el('btnRetry').addEventListener('click',function(){startStage(stage);});
+el('btnNextStage').addEventListener('click',function(){if(stage<STAGES)startStage(stage+1);});
+el('btnHome').addEventListener('click',function(){scEnd.hidden=true;scStart.hidden=false;drawStarRow();});
+Array.prototype.forEach.call(document.querySelectorAll('.qhelps button'),function(b){
+  b.addEventListener('click',function(){
+    if(answered||!helps[b.getAttribute('data-h')])return;
+    var h=b.getAttribute('data-h');
+    helps[h]=0;b.disabled=true;b.classList.add('used');
+    if(h==='fifty'){
+      var btns=el('qOpts').children,removed=0;
+      for(var i=0;i<btns.length&&removed<2;i++){
+        if(i!==correctIdx&&!btns[i].classList.contains('gone')){btns[i].classList.add('gone');btns[i].disabled=true;removed++;}
+      }
+    }else if(h==='time'){
+      left=Math.min(SECS+10,left+10);
+      el('qBar').style.width=(left/SECS*100)+'%';
+    }else if(h==='skip'){
+      answered=true;clearInterval(timer);streak=0;
+      markOptions(-1);
+      el('qFbT').textContent='تخطيت السؤال — الصح: '+cur.o[cur.a];
+      el('qFbE').textContent=cur.e||'';
+      el('qFb').hidden=false;
+      el('btnNext').textContent=(idx+1>=PER?'خلّصنا المرحلة':'السؤال اللي بعده');
+    }
+  });
+});
+drawStarRow();
+})();
+</script>
+<div class="sharebar"><button type="button" class="btn sharebtn" id="shareBtn">مشاركة الصفحة</button></div><div class="shmodal" id="shModal" hidden><div class="shbox" role="dialog" aria-label="مشاركة"><div class="shh"><b>مشاركة الصفحة</b><button type="button" class="shx" id="shClose" aria-label="إغلاق">&#10005;</button></div><a class="shl" data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a><a class="shl" data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="shl" data-net="telegram" href="#" target="_blank" rel="noopener">تيليجرام</a><a class="shl" data-net="x" href="#" target="_blank" rel="noopener">X</a><button type="button" class="shl" id="shCopy">انسخ اللينك</button><div class="shnote" id="shNote" hidden>اتنسخ اللينك</div></div></div>
+</div></main>
+<footer class="site"><div class="wrap">
+  <div class="fnav">
+    <a href="../library.html">المكتبة</a><a href="../section-memoirs.html">المذكرات</a><a href="../articles.html">مقالات</a>
+    <a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html">ألعاب</a><a href="../publish.html">انشر عملك</a>
+    <a href="../authors.html">المؤلفون</a><a href="../workshop.html">الورشة</a>
+    <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a>
+    <a href="../privacy.html">الخصوصية</a><a href="../terms.html">الشروط</a><a href="../copyright.html">حقوق الملكية</a>
+  </div>
+  <div>عبقرينو — مكتبة كتب ملكية عامة وخدمات تحرير وتدقيق وتنسيق وأغلفة. كل الكتب المعروضة نسخ ملكية عامة، وكل المقالات مكتوبة لنا.</div>
+</div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('shareBtn'); if(!btn) return;
+  var m=document.getElementById('shModal'), note=document.getElementById('shNote');
+  function url(){return location.href}
+  function title(){return document.title}
+  function fill(){
+    var u=encodeURIComponent(url()), t=encodeURIComponent(title());
+    var map={whatsapp:'https://wa.me/?text='+t+'%20'+u,
+             facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+             telegram:'https://t.me/share/url?url='+u+'&text='+t,
+             x:'https://twitter.com/intent/tweet?url='+u+'&text='+t};
+    m.querySelectorAll('[data-net]').forEach(function(a){a.href=map[a.getAttribute('data-net')]});
+  }
+  function open(){ fill(); m.hidden=false; }
+  function close(){ m.hidden=true; note.hidden=true; }
+  btn.addEventListener('click',function(){
+    if(navigator.share){ navigator.share({title:title(),url:url()}).catch(function(){open()}); }
+    else { open(); }
+  });
+  document.getElementById('shClose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.getElementById('shCopy').addEventListener('click',function(){
+    var u=url();
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){note.hidden=false}); }
+    else { var i=document.createElement('input'); i.value=u; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); note.hidden=false; }
+  });
+})();
+</script><script src="../js/pwa.js?v=6" defer></script>
+<script>
+(function(){
+  var b=document.getElementById('menuBtn'),d=document.getElementById('drawer'),s=document.getElementById('scrim'),x=document.getElementById('drawerClose');
+  function open(){d.hidden=false;s.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('dr-open')}
+  function close(){d.hidden=true;s.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('dr-open')}
+  if(b)b.addEventListener('click',open);
+  if(x)x.addEventListener('click',close);
+  if(s)s.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var lb=document.getElementById('loginBtn');
+  if(lb)lb.addEventListener('click',function(){ if(window.MoroAccount){MoroAccount.open();} else {location.href='services.html#account';} });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9584fb19791347dca79187efe2915d98"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
