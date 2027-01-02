@@ -21,7 +21,7 @@
   function emit() { listeners.forEach(function (f) { try { f(state.session); } catch (e) {} }); }
 
   function signUp(email, password, meta) {
-    return fetch(base() + "/auth/v1/signup", {
+    return fetch(base() + "/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + location.pathname), {
       method: "POST", headers: keyHdr(),
       body: JSON.stringify({ email: email, password: password, data: meta || {} })
     }).then(function (r) {
@@ -36,7 +36,7 @@
   function signIn(email, password) {
     return fetch(base() + "/auth/v1/token?grant_type=password", {
       method: "POST", headers: keyHdr(),
-      body: JSON.stringify({ email: email, password: password, data: meta || {} })
+      body: JSON.stringify({ email: email, password: password })
     }).then(function (r) {
       return r.json().then(function (j) {
         if (!r.ok) throw new Error((j && (j.error_description || j.msg || j.message)) || "login failed");
