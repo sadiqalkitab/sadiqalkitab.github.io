@@ -14,6 +14,8 @@
   function showSigned(s) {
     document.getElementById("acForm").hidden = !!s;
     document.getElementById("acSigned").hidden = !s;
+    var lb = document.getElementById("loginBtn");
+    if (lb) lb.textContent = s ? "حسابي" : "تسجيل الدخول";
     if (s && s.user) {
       var m = s.user.user_metadata || {};
       document.getElementById("acEmail").textContent = (s.user.email || "") +
