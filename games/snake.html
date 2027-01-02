@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لعبة الدودة | ألعاب عبقرينو</title>
+<meta name="description" content="لعبة الدودة على عبقرينو: لمّ التفاح الدهبي والدودة تطول، سرعة تزيد تدريجيًا. أسهم على الشاشة وسحب بالإصبع، وأعلى نتيجة محفوظة في المتصفح.">
+<link rel="canonical" href="https://sadiqalkitab.github.io/games/snake.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="لعبة الدودة | ألعاب عبقرينو">
+<meta property="og:description" content="لعبة الدودة على عبقرينو: لمّ التفاح الدهبي والدودة تطول، سرعة تزيد تدريجيًا. أسهم على الشاشة وسحب بالإصبع، وأعلى نتيجة محفوظة في المتصفح.">
+<meta property="og:url" content="https://sadiqalkitab.github.io/games/snake.html">
+<meta name="theme-color" content="#12283F">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عبقرينو">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og.png">
+<link rel="stylesheet" href="../css/style.css?v=6">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og/snake.png"><meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og/snake.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8198645939493308" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <button class="burger" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 88 88" width="40" height="40"><circle cx="44" cy="44" r="38" fill="none" stroke="currentColor" stroke-width="5"/><text x="44" y="62" text-anchor="middle" font-family="Amiri, serif" font-size="46" font-weight="700" fill="currentColor">ع</text></svg></span>
+    <div class="brand">عبقرينو<small>مكتبة وخدمات الكاتب العربي</small></div>
+    <button class="loginbtn" id="loginBtn">تسجيل الدخول</button>
+  </div>
+  <nav class="main"><a href="../index.html">الرئيسية</a><a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../library.html">المكتبة</a><a href="../authors.html">المؤلفون</a><a href="../publish.html">نشر الأعمال</a><a href="../workshop.html">الورشة</a><a href="../articles.html">مقالات</a><a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html" class="on">ألعاب</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a></nav>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="قائمة الموقع">
+  <div class="dr-h"><b>القائمة</b><button class="dr-x" id="drawerClose" aria-label="إغلاق">&#10005;</button></div>
+  <a href="../index.html">الرئيسية</a>
+  <a href="../library.html">المكتبة</a>
+  <a class="dr-sub" href="../library.html?cat=روايات عالمية">روايات عالمية</a>
+  <a class="dr-sub" href="../library.html?cat=كتب أطفال">كتب أطفال</a>
+  <a href="../authors.html">المؤلفون</a>
+  <a href="../publish.html">نشر الأعمال</a>
+  <a href="../workshop.html">الورشة</a>
+  <a href="../articles.html">المقالات</a>
+  <a href="../services.html">الخدمات</a>
+  <a href="../competitions.html">مسابقات أدبية</a>
+  <a href="../puzzles.html">ألغاز</a>
+  <a href="../games.html">ألعاب</a>
+  <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a>
+  <a href="../writers.html">أدباء زمان</a>
+  <a href="../about.html">من نحن</a>
+  <a href="../contact.html">تواصل معنا</a>
+  <div class="dr-sep"></div>
+  <a class="dr-sub" href="../privacy.html">الخصوصية</a>
+  <a class="dr-sub" href="../terms.html">الشروط</a>
+  <a class="dr-sub" href="../copyright.html">حقوق الملكية</a>
+</aside>
+<main><div class="wrap">
+<div class="gwrap">
+<div class="ghead"><a class="gback" href="../games.html">كل الألعاب</a>
+<div class="gscores"><div class="gscore">نتيجتك <b id="sc">0</b></div><div class="gscore">أعلى نتيجة <b id="best">0</b></div></div></div>
+<div class="gboard">
+<canvas id="cv" class="gcanvas" width="360" height="360" aria-label="لعبة الدودة"></canvas>
+<div class="gover" id="ov"><div><h3 id="ovt" style="margin:0 0 8px;font-size:26px">خلصت اللعبة</h3><p id="ovs" style="margin:0 0 14px;color:#E3C46A;font-size:18px"></p><button class="gbtn" id="again">العب تاني</button></div></div>
+</div>
+<div class="gpad" aria-hidden="false">
+<button class="up" data-d="u" aria-label="فوق">▲</button>
+<button class="left" data-d="l" aria-label="شمال">◀</button>
+<button class="down" data-d="d" aria-label="تحت">▼</button>
+<button class="right" data-d="r" aria-label="يمين">▶</button>
+</div>
+<p class="gnote">اكل التفاح الدهبي والدودة تطول. كل تفاحة تزوّد السرعة شوية. على الموبايل اسحب بإصبعك على الشاشة، وعلى الكمبيوتر استخدم الأسهم.</p>
+</div>
+<script>
+(function(){
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var N=18,cell=cv.width/N;
+var scEl=document.getElementById('sc'),bestEl=document.getElementById('best'),ov=document.getElementById('ov'),ovs=document.getElementById('ovs');
+var KEY='abq_snake_best';
+var best=+(localStorage.getItem(KEY)||0); bestEl.textContent=best;
+var snake,dir,nextDir,food,score,alive,speed,timer,last;
+function reset(){
+  snake=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];dir={x:1,y:0};nextDir={x:1,y:0};
+  score=0;alive=true;speed=210;scEl.textContent='0';ov.classList.remove('on');placeFood();draw();
+  clearInterval(timer);timer=setInterval(step,speed);
+}
+function placeFood(){
+  do{food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};}
+  while(snake.some(function(s){return s.x===food.x&&s.y===food.y;}));
+}
+function step(){
+  if(!alive)return;
+  dir=nextDir;
+  var h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(function(s){return s.x===h.x&&s.y===h.y;})){return over();}
+  snake.unshift(h);
+  if(h.x===food.x&&h.y===food.y){
+    score+=10;scEl.textContent=score;placeFood();
+    if(speed>95){speed-=8;clearInterval(timer);timer=setInterval(step,speed);}
+  } else snake.pop();
+  draw();
+}
+function over(){
+  alive=false;clearInterval(timer);
+  if(score>best){best=score;localStorage.setItem(KEY,best);bestEl.textContent=best;}
+  ovs.textContent='نتيجتك '+score+' — أعلى نتيجة '+best;
+  ov.classList.add('on');
+}
+function draw(){
+  ctx.fillStyle='#0E2237';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='rgba(227,196,106,.08)';ctx.lineWidth=1;
+  for(var i=1;i<N;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,cv.height);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(cv.width,i*cell);ctx.stroke();}
+  var r=cell*0.42;
+  ctx.fillStyle='#E3C46A';ctx.beginPath();
+  ctx.arc(food.x*cell+cell/2,food.y*cell+cell/2,r,0,7);ctx.fill();
+  for(var j=snake.length-1;j>=0;j--){
+    var s=snake[j];ctx.fillStyle=j===0?'#E3C46A':'#2f5a86';
+    var pad=j===0?1:2;
+    ctx.beginPath();
+    var x=s.x*cell+pad,y=s.y*cell+pad,w=cell-pad*2;
+    if(ctx.roundRect){ctx.roundRect(x,y,w,w,6);}else{ctx.rect(x,y,w,w);}
+    ctx.fill();
+  }
+}
+function turn(d){
+  var m={u:{x:0,y:-1},d:{x:0,y:1},l:{x:-1,y:0},r:{x:1,y:0}}[d];
+  if(!m)return;
+  if(m.x===-dir.x&&m.y===-dir.y)return;
+  nextDir=m;
+}
+document.querySelectorAll('.gpad button').forEach(function(b){b.addEventListener('click',function(){turn(b.dataset.d);});});
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowUp'||k==='w'){turn('u');e.preventDefault();}
+  else if(k==='ArrowDown'||k==='s'){turn('d');e.preventDefault();}
+  else if(k==='ArrowLeft'||k==='a'){turn('l');e.preventDefault();}
+  else if(k==='ArrowRight'||k==='d'){turn('r');e.preventDefault();}
+});
+var sx=0,sy=0;
+cv.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+cv.addEventListener('touchend',function(e){
+  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<18&&Math.abs(dy)<18)return;
+  if(Math.abs(dx)>Math.abs(dy))turn(dx>0?'r':'l');else turn(dy>0?'d':'u');
+},{passive:true});
+document.getElementById('again').addEventListener('click',reset);
+reset();
+})();
+</script>
+<div class="sharebar"><button type="button" class="btn sharebtn" id="shareBtn">مشاركة الصفحة</button></div><div class="shmodal" id="shModal" hidden><div class="shbox" role="dialog" aria-label="مشاركة"><div class="shh"><b>مشاركة الصفحة</b><button type="button" class="shx" id="shClose" aria-label="إغلاق">&#10005;</button></div><a class="shl" data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a><a class="shl" data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="shl" data-net="telegram" href="#" target="_blank" rel="noopener">تيليجرام</a><a class="shl" data-net="x" href="#" target="_blank" rel="noopener">X</a><button type="button" class="shl" id="shCopy">انسخ اللينك</button><div class="shnote" id="shNote" hidden>اتنسخ اللينك</div></div></div>
+</div></main>
+<footer class="site"><div class="wrap">
+  <div class="fnav">
+    <a href="../library.html">المكتبة</a><a href="../articles.html">مقالات</a>
+    <a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html">ألعاب</a><a href="../publish.html">انشر عملك</a>
+    <a href="../authors.html">المؤلفون</a><a href="../workshop.html">الورشة</a>
+    <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a>
+    <a href="../privacy.html">الخصوصية</a><a href="../terms.html">الشروط</a><a href="../copyright.html">حقوق الملكية</a>
+  </div>
+  <div>عبقرينو — مكتبة كتب ملكية عامة وخدمات تحرير وتدقيق وتنسيق وأغلفة. كل الكتب المعروضة نسخ ملكية عامة، وكل المقالات مكتوبة لنا.</div>
+</div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('shareBtn'); if(!btn) return;
+  var m=document.getElementById('shModal'), note=document.getElementById('shNote');
+  function url(){return location.href}
+  function title(){return document.title}
+  function fill(){
+    var u=encodeURIComponent(url()), t=encodeURIComponent(title());
+    var map={whatsapp:'https://wa.me/?text='+t+'%20'+u,
+             facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+             telegram:'https://t.me/share/url?url='+u+'&text='+t,
+             x:'https://twitter.com/intent/tweet?url='+u+'&text='+t};
+    m.querySelectorAll('[data-net]').forEach(function(a){a.href=map[a.getAttribute('data-net')]});
+  }
+  function open(){ fill(); m.hidden=false; }
+  function close(){ m.hidden=true; note.hidden=true; }
+  btn.addEventListener('click',function(){
+    if(navigator.share){ navigator.share({title:title(),url:url()}).catch(function(){open()}); }
+    else { open(); }
+  });
+  document.getElementById('shClose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.getElementById('shCopy').addEventListener('click',function(){
+    var u=url();
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){note.hidden=false}); }
+    else { var i=document.createElement('input'); i.value=u; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); note.hidden=false; }
+  });
+})();
+</script><script src="../js/pwa.js?v=6" defer></script>
+<script>
+(function(){
+  var b=document.getElementById('menuBtn'),d=document.getElementById('drawer'),s=document.getElementById('scrim'),x=document.getElementById('drawerClose');
+  function open(){d.hidden=false;s.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('dr-open')}
+  function close(){d.hidden=true;s.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('dr-open')}
+  if(b)b.addEventListener('click',open);
+  if(x)x.addEventListener('click',close);
+  if(s)s.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var lb=document.getElementById('loginBtn');
+  if(lb)lb.addEventListener('click',function(){ if(window.MoroAccount){MoroAccount.open();} else {location.href='services.html#account';} });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9584fb19791347dca79187efe2915d98"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

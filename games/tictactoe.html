@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إكس أو بثلاث مستويات | ألعاب عبقرينو</title>
+<meta name="description" content="إكس أو ضد الكمبيوتر بثلاث مستويات: سهل ومتوسط وصعب. العب على الموبايل باللمس، والنتايج محفوظة في المتصفح.">
+<link rel="canonical" href="https://sadiqalkitab.github.io/games/tictactoe.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="إكس أو بثلاث مستويات | ألعاب عبقرينو">
+<meta property="og:description" content="إكس أو ضد الكمبيوتر بثلاث مستويات: سهل ومتوسط وصعب. العب على الموبايل باللمس، والنتايج محفوظة في المتصفح.">
+<meta property="og:url" content="https://sadiqalkitab.github.io/games/tictactoe.html">
+<meta name="theme-color" content="#12283F">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عبقرينو">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og.png">
+<link rel="stylesheet" href="../css/style.css?v=6">
+<meta property="og:image" content="https://sadiqalkitab.github.io/img/og/tictactoe.png"><meta name="twitter:image" content="https://sadiqalkitab.github.io/img/og/tictactoe.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8198645939493308" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+  <div class="bar">
+    <button class="burger" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 88 88" width="40" height="40"><circle cx="44" cy="44" r="38" fill="none" stroke="currentColor" stroke-width="5"/><text x="44" y="62" text-anchor="middle" font-family="Amiri, serif" font-size="46" font-weight="700" fill="currentColor">ع</text></svg></span>
+    <div class="brand">عبقرينو<small>مكتبة وخدمات الكاتب العربي</small></div>
+    <button class="loginbtn" id="loginBtn">تسجيل الدخول</button>
+  </div>
+  <nav class="main"><a href="../index.html">الرئيسية</a><a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../library.html">المكتبة</a><a href="../authors.html">المؤلفون</a><a href="../publish.html">نشر الأعمال</a><a href="../workshop.html">الورشة</a><a href="../articles.html">مقالات</a><a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html" class="on">ألعاب</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a></nav>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="قائمة الموقع">
+  <div class="dr-h"><b>القائمة</b><button class="dr-x" id="drawerClose" aria-label="إغلاق">&#10005;</button></div>
+  <a href="../index.html">الرئيسية</a>
+  <a href="../library.html">المكتبة</a>
+  <a class="dr-sub" href="../library.html?cat=روايات عالمية">روايات عالمية</a>
+  <a class="dr-sub" href="../library.html?cat=كتب أطفال">كتب أطفال</a>
+  <a href="../authors.html">المؤلفون</a>
+  <a href="../publish.html">نشر الأعمال</a>
+  <a href="../workshop.html">الورشة</a>
+  <a href="../articles.html">المقالات</a>
+  <a href="../services.html">الخدمات</a>
+  <a href="../competitions.html">مسابقات أدبية</a>
+  <a href="../puzzles.html">ألغاز</a>
+  <a href="../games.html">ألعاب</a>
+  <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a>
+  <a href="../writers.html">أدباء زمان</a>
+  <a href="../about.html">من نحن</a>
+  <a href="../contact.html">تواصل معنا</a>
+  <div class="dr-sep"></div>
+  <a class="dr-sub" href="../privacy.html">الخصوصية</a>
+  <a class="dr-sub" href="../terms.html">الشروط</a>
+  <a class="dr-sub" href="../copyright.html">حقوق الملكية</a>
+</aside>
+<main><div class="wrap">
+<div class="gwrap">
+<div class="ghead"><a class="gback" href="../games.html">كل الألعاب</a>
+<div class="gscores"><div class="gscore">فوزك <b id="w">0</b></div><div class="gscore">فوز الكمبيوتر <b id="l">0</b></div><div class="gscore">تعادل <b id="d">0</b></div></div></div>
+<div class="glevels"><button data-l="easy">سهل</button><button data-l="mid" class="on">متوسط</button><button data-l="hard">صعب</button></div>
+<div class="gttt" id="board"></div>
+<p class="gnote" id="msg" style="text-align:center;font-weight:700;color:#12283F">دورك — إنت ✕ والكمبيوتر ◯</p>
+<div style="text-align:center"><button class="gbtn ghost" id="again">لعبة جديدة</button></div>
+<p class="gnote">المستوى الصعب مابيغلطش: أفضل نتيجة معاه التعادل. النتايج محفوظة في المتصفح.</p>
+</div>
+<script>
+(function(){
+var B=document.getElementById('board'),msg=document.getElementById('msg');
+var W=['012','345','678','036','147','258','048','246'];
+var s=['','','','','','','','',''],over=false,level='mid',busy=false;
+var K={w:'abq_ttt_w',l:'abq_ttt_l',d:'abq_ttt_d'};
+function load(){['w','l','d'].forEach(function(k){document.getElementById(k).textContent=+(localStorage.getItem(K[k])||0);});}
+function bump(k){localStorage.setItem(K[k],(+(localStorage.getItem(K[k])||0))+1);load();}
+function winner(x){
+  for(var i=0;i<W.length;i++){var t=W[i];if(x[t[0]]&&x[t[0]]===x[t[1]]&&x[t[1]]===x[t[2]])return x[t[0]];}
+  return x.indexOf('')<0?'draw':'';
+}
+function render(){
+  B.innerHTML='';
+  s.forEach(function(v,i){
+    var b=document.createElement('button');
+    b.textContent=v==='X'?'✕':v==='O'?'◯':'';
+    if(v==='X')b.className='x';
+    b.disabled=!!v||over;
+    b.addEventListener('click',function(){play(i);});
+    B.appendChild(b);
+  });
+}
+function play(i){
+  if(over||busy||s[i])return;
+  s[i]='X';var r=winner(s);render();
+  if(r)return done(r);
+  busy=true;msg.textContent='الكمبيوتر بيفكر…';
+  setTimeout(function(){var m=best(s,level);if(m>-1)s[m]='O';busy=false;var r2=winner(s);render();if(r2)return done(r2);msg.textContent='دورك';},260);
+}
+function done(r){
+  over=true;
+  if(r==='X'){msg.textContent='كسبت!';bump('w');}
+  else if(r==='O'){msg.textContent='الكمبيوتر كسب — جرّب تاني';bump('l');}
+  else {msg.textContent='تعادل';bump('d');}
+  render();
+}
+function best(x,lev){
+  var free=[];x.forEach(function(v,i){if(!v)free.push(i);});
+  if(lev==='easy'){return free[Math.floor(Math.random()*free.length)];}
+  function find(pl){for(var i=0;i<W.length;i++){var t=W[i].split('').map(Number);var c=t.map(function(j){return x[j];});
+    if(c.filter(function(v){return v===pl;}).length===2&&c.indexOf('')>-1)return t[c.indexOf('')];}return -1;}
+  var win=find('O');if(win>-1)return win;
+  var blk=find('X');if(blk>-1)return blk;
+  if(lev==='mid'){
+    if(!x[4])return 4;
+    var corners=[0,2,6,8].filter(function(i){return !x[i];});
+    return corners.length?corners[Math.floor(Math.random()*corners.length)]:free[Math.floor(Math.random()*free.length)];
+  }
+  var bv=-99,bm=-1;
+  free.forEach(function(i){x[i]='O';var v=mini(x,0,false);x[i]='';
+    if(v>bv){bv=v;bm=i;}});
+  return bm;
+}
+function mini(x,d,max){
+  var r=winner(x);
+  if(r==='O')return 10-d;if(r==='X')return d-10;if(r==='draw')return 0;
+  var free=[];x.forEach(function(v,i){if(!v)free.push(i);});
+  if(max){var bv=-99;free.forEach(function(i){x[i]='O';bv=Math.max(bv,mini(x,d+1,false));x[i]='';});return bv;}
+  var bl=99;free.forEach(function(i){x[i]='X';bl=Math.min(bl,mini(x,d+1,true));x[i]='';});return bl;
+}
+document.querySelectorAll('.glevels button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.glevels button').forEach(function(o){o.classList.remove('on');});
+    b.classList.add('on');level=b.dataset.l;newGame();
+  });
+});
+function newGame(){s=['','','','','','','','',''];over=false;busy=false;msg.textContent='دورك — إنت ✕ والكمبيوتر ◯';render();}
+document.getElementById('again').addEventListener('click',newGame);
+load();newGame();
+})();
+</script>
+<div class="sharebar"><button type="button" class="btn sharebtn" id="shareBtn">مشاركة الصفحة</button></div><div class="shmodal" id="shModal" hidden><div class="shbox" role="dialog" aria-label="مشاركة"><div class="shh"><b>مشاركة الصفحة</b><button type="button" class="shx" id="shClose" aria-label="إغلاق">&#10005;</button></div><a class="shl" data-net="whatsapp" href="#" target="_blank" rel="noopener">واتساب</a><a class="shl" data-net="facebook" href="#" target="_blank" rel="noopener">فيسبوك</a><a class="shl" data-net="telegram" href="#" target="_blank" rel="noopener">تيليجرام</a><a class="shl" data-net="x" href="#" target="_blank" rel="noopener">X</a><button type="button" class="shl" id="shCopy">انسخ اللينك</button><div class="shnote" id="shNote" hidden>اتنسخ اللينك</div></div></div>
+</div></main>
+<footer class="site"><div class="wrap">
+  <div class="fnav">
+    <a href="../library.html">المكتبة</a><a href="../articles.html">مقالات</a>
+    <a href="../services.html">الخدمات</a><a href="../competitions.html">مسابقات</a><a href="../puzzles.html">ألغاز</a><a href="../games.html">ألعاب</a><a href="../publish.html">انشر عملك</a>
+    <a href="../authors.html">المؤلفون</a><a href="../workshop.html">الورشة</a>
+    <a href="../fair-2027.html">خاص بكتاب معرض القاهرة ٢٠٢٧</a><a href="../writers.html">أدباء زمان</a><a href="../about.html">من نحن</a><a href="../contact.html">تواصل معنا</a>
+    <a href="../privacy.html">الخصوصية</a><a href="../terms.html">الشروط</a><a href="../copyright.html">حقوق الملكية</a>
+  </div>
+  <div>عبقرينو — مكتبة كتب ملكية عامة وخدمات تحرير وتدقيق وتنسيق وأغلفة. كل الكتب المعروضة نسخ ملكية عامة، وكل المقالات مكتوبة لنا.</div>
+</div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('shareBtn'); if(!btn) return;
+  var m=document.getElementById('shModal'), note=document.getElementById('shNote');
+  function url(){return location.href}
+  function title(){return document.title}
+  function fill(){
+    var u=encodeURIComponent(url()), t=encodeURIComponent(title());
+    var map={whatsapp:'https://wa.me/?text='+t+'%20'+u,
+             facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+             telegram:'https://t.me/share/url?url='+u+'&text='+t,
+             x:'https://twitter.com/intent/tweet?url='+u+'&text='+t};
+    m.querySelectorAll('[data-net]').forEach(function(a){a.href=map[a.getAttribute('data-net')]});
+  }
+  function open(){ fill(); m.hidden=false; }
+  function close(){ m.hidden=true; note.hidden=true; }
+  btn.addEventListener('click',function(){
+    if(navigator.share){ navigator.share({title:title(),url:url()}).catch(function(){open()}); }
+    else { open(); }
+  });
+  document.getElementById('shClose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.getElementById('shCopy').addEventListener('click',function(){
+    var u=url();
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){note.hidden=false}); }
+    else { var i=document.createElement('input'); i.value=u; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); note.hidden=false; }
+  });
+})();
+</script><script src="../js/pwa.js?v=6" defer></script>
+<script>
+(function(){
+  var b=document.getElementById('menuBtn'),d=document.getElementById('drawer'),s=document.getElementById('scrim'),x=document.getElementById('drawerClose');
+  function open(){d.hidden=false;s.hidden=false;b.setAttribute('aria-expanded','true');document.body.classList.add('dr-open')}
+  function close(){d.hidden=true;s.hidden=true;b.setAttribute('aria-expanded','false');document.body.classList.remove('dr-open')}
+  if(b)b.addEventListener('click',open);
+  if(x)x.addEventListener('click',close);
+  if(s)s.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var lb=document.getElementById('loginBtn');
+  if(lb)lb.addEventListener('click',function(){ if(window.MoroAccount){MoroAccount.open();} else {location.href='services.html#account';} });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9584fb19791347dca79187efe2915d98"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
