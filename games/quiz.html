@@ -84,7 +84,7 @@
     <button type="button" data-h="skip">تخطي سؤال</button>
     <button type="button" data-h="time">+١٠ ثواني</button>
   </div>
-  <div class="qfb" id="qFb" hidden><p class="qfbT" id="qFbT"></p><p class="qfbE" id="qFbE"></p><p class="qfbS" id="qFbS"></p><button class="gbtn" id="btnNext" type="button">التالي</button></div>
+  <div class="qfb" id="qFb" hidden><p class="qfbT" id="qFbT"></p><p class="qfbE" id="qFbE"></p><button class="gbtn" id="btnNext" type="button">التالي</button></div>
 </div>
 
 <div id="scEnd" hidden>
@@ -206,7 +206,7 @@ function answer(i){
     streak=0;
     el('qFbT').textContent='غلط ✘  الصح: '+cur.o[cur.a];
   }
-  el('qFbE').textContent=cur.e||'';el('qFbS').textContent=cur.src?('المصدر: '+cur.src):'';
+  el('qFbE').textContent=cur.e||'';
   el('qFb').hidden=false;
   el('btnNext').textContent=(idx+1>=PER?'خلّصنا المرحلة':'السؤال اللي بعده');
 }
@@ -215,7 +215,7 @@ function timeout(){
   answered=true;streak=0;
   markOptions(-1);
   el('qFbT').textContent='الوقت خلص ⌛  الصح: '+cur.o[cur.a];
-  el('qFbE').textContent=cur.e||'';el('qFbS').textContent=cur.src?('المصدر: '+cur.src):'';
+  el('qFbE').textContent=cur.e||'';
   el('qFb').hidden=false;
   el('btnNext').textContent=(idx+1>=PER?'خلّصنا المرحلة':'السؤال اللي بعده');
 }
@@ -259,7 +259,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.qhelps button'),functio
       answered=true;clearInterval(timer);streak=0;
       markOptions(-1);
       el('qFbT').textContent='تخطيت السؤال — الصح: '+cur.o[cur.a];
-      el('qFbE').textContent=cur.e||'';el('qFbS').textContent=cur.src?('المصدر: '+cur.src):'';
+      el('qFbE').textContent=cur.e||'';
       el('qFb').hidden=false;
       el('btnNext').textContent=(idx+1>=PER?'خلّصنا المرحلة':'السؤال اللي بعده');
     }
