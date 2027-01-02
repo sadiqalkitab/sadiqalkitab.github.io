@@ -570,7 +570,8 @@ a.more{color:var(--navy)}
 .qhelps button.used,.qhelps button:disabled{opacity:.35;border-color:#c9c9d1;color:#8a8a94;cursor:default}
 .qfb{background:#FBF7EC;border:1px solid #e6dfcd;border-radius:16px;padding:14px 16px;text-align:center}
 .qfb .qfbT{margin:0 0 8px;font-weight:800;color:#12283F;font-size:17px}
-.qfb .qfbE{margin:0 0 14px;color:#4a4a54;line-height:1.9;font-size:15px}
+.qfb .qfbE{margin:0 0 6px;color:#4a4a54;line-height:1.9;font-size:15px}
+.qfb .qfbS{margin:0 0 14px;color:#8a6a2f;line-height:1.7;font-size:13px;font-weight:600}
 .qend{text-align:center;color:#4a4a54;line-height:1.9}
 #scEnd h2{text-align:center;color:#12283F}
 #scEnd .qstars{justify-content:center;margin:6px 0 12px}
